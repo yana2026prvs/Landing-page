@@ -1,0 +1,28 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="290.4" height="293" viewBox="0 0 290.4 293" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Pen / card outline" filter="url(#filter0_gn_0_324)" style="mix-blend-mode:multiply">
+<path d="M14.7 2.90606L24.2 2.78889L34 2.67172L44.1 2.3202L54.6 3.1404L65.3 2.20303L75.5 3.1404L85 3.25758L95.6 2.78889L104.5 2.3202L114.3 1.85152L125.7 1.61717L134.9 2.43737L144.7 1.5L155.9 2.78889L165.7 1.96869L175.1 2.78889L185.1 1.61717L195.8 1.73434L205.9 2.67172L215.7 2.20303L225.6 2.3202L236.3 1.61717L246.3 3.37475L255.8 2.43737L266.6 2.3202L276.1 2.08586L280.5 3.49192L282.7 5.95253L286.6 8.41313L287.3 11.8111L287.7 15.6778L288.2 27.7465L288.9 40.5182L287.7 51.0636L288.3 63.7182L287.5 75.0838L288.3 86.9182L287.9 99.6899L287.6 110.353L288.3 123.71L287.7 134.373L288 147.144L288.3 158.51V170.227L287.7 182.179L288.8 193.662L288.4 206.199L288.8 218.15V229.868L288.7 240.765L288.6 253.536L288.7 263.847L288.1 276.736L287.2 281.775L285.3 284.821L283.8 288.454L280 289.86L275.5 290.68L265.9 290.211L255.4 291.148L246.8 290.445L235.6 290.563L225.3 290.094L215.4 290.68L206.5 290.914L195 289.742L185 289.977H175.9L165 290.914L154.6 291.031L146.1 290.328H135.9L124.8 290.563H114.3H105.1L94.4 291.031L84.2 291.5L74.5 290.445L64 291.383L54.9 289.86L44.9 290.445L34.1 290.211L25.2 290.094L15 291.383L10 289.391L7.1 288.219L4.5 284.118L3.7 280.017L1.9 276.971L2.2 264.551L1.8 252.13L2.9 241.702L2 228.696L1.5 217.682L2.5 205.144L2.1 194.13L2.8 181.124L2.7 169.759L1.5 158.041L3.1 146.91L2.6 134.49L2.4 122.656L2.8 111.876L2.6 99.6899L1.9 86.801L2.5 74.7323L1.8 64.304L2.4 51.298L2.7 39.8152L2.2 28.9182L2.6 16.498L2.9 11.4596L5 7.59293L6.6 5.36667L10.2 3.84343L28.3 5.36667" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke="#699407"/>
+</g>
+<defs>
+<filter id="filter0_gn_0_324" x="0" y="0" width="290.4" height="293" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feTurbulence type="fractalNoise" baseFrequency="0.99900001287460327 0.99900001287460327" numOctaves="3" seed="0" />
+<feDisplacementMap in="shape" scale="1.2000000476837158" xChannelSelector="R" yChannelSelector="G" result="displacedImage" width="100%" height="100%" />
+<feMerge result="effect1_texture_0_324">
+<feMergeNode in="displacedImage"/>
+</feMerge>
+<feTurbulence type="fractalNoise" baseFrequency="2 2" stitchTiles="stitch" numOctaves="3" result="noise" seed="0" />
+<feColorMatrix in="noise" type="luminanceToAlpha" result="alphaNoise" />
+<feComponentTransfer in="alphaNoise" result="coloredNoise1">
+<feFuncA type="discrete" tableValues="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 1 1 1 1 1 1 1 1 1 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 "/>
+</feComponentTransfer>
+<feComposite operator="in" in2="effect1_texture_0_324" in="coloredNoise1" result="noise1Clipped" />
+<feFlood flood-color="rgba(255, 255, 255, 0.28)" result="color1Flood" />
+<feComposite operator="in" in2="noise1Clipped" in="color1Flood" result="color1" />
+<feMerge result="effect2_noise_0_324">
+<feMergeNode in="effect1_texture_0_324" />
+<feMergeNode in="color1" />
+</feMerge>
+</filter>
+</defs>
+</svg>

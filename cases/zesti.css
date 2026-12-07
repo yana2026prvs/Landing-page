@@ -1,0 +1,541 @@
+/* Zesti case study page. Layout is the 1440px-wide Figma frame, zoomed to the viewport width. */
+:root { --ink-primary: #1f1e1a; --ink-secondary: #5e5b52; --paper: #fffdf7; --grid-line: #fce5e8; }
+*, *::before, *::after { box-sizing: border-box; border: 0 solid; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body { background: #8fd0f5; color: var(--ink-primary); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-decoration: none; }
+
+.case-zoom { width: 1440px; zoom: var(--z, 1); }
+.case { position: relative; width: 1440px; height: 8377px; overflow: clip; }
+
+.case-bg { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.case-bg img { position: absolute; left: 0; top: 0; width: 100%; height: 104.85%; max-width: none; }
+
+/* Tabs */
+.ctab { position: absolute; width: 204px; height: 63px; color: var(--ink-primary); transition: transform .2s ease;
+  filter: drop-shadow(-2px 6px 3.9px rgba(33,18,13,.12)) drop-shadow(0 2px 1px rgba(33,18,13,.18)); }
+.ctab:hover, .ctab:focus-visible { transform: translateX(8px); outline: none; }
+.ctab--active:hover, .ctab--active:focus-visible { transform: none; }
+.ctab:focus-visible .ctab__label { text-decoration: underline; }
+.ctab__bg { position: absolute; left: 0; top: 0; width: 204px; height: 63px; display: flex; align-items: center; justify-content: center; }
+.ctab__img { position: relative; flex: none; height: 204px; rotate: 90deg; }
+.ctab__img .fill { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-position: bottom; }
+.ctab__crop { position: absolute; inset: 0; overflow: hidden; }
+.ctab__crop img { position: absolute; max-width: none; height: auto; }
+.ctab__label { position: absolute; top: 20px; font: 500 16px/normal 'Parkinsans', sans-serif; white-space: nowrap; rotate: .3deg; }
+.ctab--active .ctab__label { font-weight: 700; }
+
+/* Paper sheet */
+.sheet { position: absolute; left: 130px; top: 38px; width: 1177px; height: 8233px; background: var(--paper);
+  border-radius: 8px; overflow: clip;
+  box-shadow: 0 36px 70px rgba(61,46,31,.22), 0 14px 28px rgba(61,46,31,.18), 0 1px 2px rgba(61,46,31,.2); }
+.sheet__grid { position: absolute; inset: 0; width: 1200px; }
+.sheet__grid::before, .sheet__grid::after { content: ""; position: absolute; }
+.sheet__grid::before { left: 24px; top: 0; right: 0; bottom: 0; background: linear-gradient(90deg, var(--grid-line) 1px, transparent 1px) 0 0 / 24px 100%; }
+.sheet__grid::after { left: 0; top: 24px; right: 0; bottom: 0; background: linear-gradient(180deg, var(--grid-line) 1px, transparent 1px) 0 0 / 100% 24px; }
+.sheet__shade { position: absolute; left: 0; top: 0; width: 1200px; height: 8683px; pointer-events: none;
+  background: linear-gradient(90deg, rgba(61,36,26,.07) 0%, rgba(255,255,255,0) 5%, rgba(255,255,255,0) 94%, rgba(61,36,26,.09) 100%); }
+.sheet__margin { position: absolute; left: 72px; top: 0; width: 1.5px; height: 8683px; background: #f98093; }
+
+/* Meta column sticks while the story scrolls */
+.meta-rail { position: absolute; left: 218px; top: 72px; bottom: 160px; width: 359px; }
+.back-link { cursor: pointer; transition: color .15s ease; }
+.back-link:hover, .back-link:focus-visible { color: #f26a00; }
+
+@media (prefers-reduced-motion: reduce) { .ctab, .back-link { transition: none; } }
+
+/* ---- utilities compiled from the Figma export ---- */
+.case .font-\[\'Caveat\:Bold\'\]{font-family:'Caveat',cursive;font-weight:700;font-style:normal}
+.case .font-\[\'Caveat\:Regular\'\]{font-family:'Caveat',cursive;font-weight:400;font-style:normal}
+.case .font-\[\'JetBrains_Mono\:Bold\'\]{font-family:'JetBrains Mono',monospace;font-weight:700;font-style:normal}
+.case .font-\[\'JetBrains_Mono\:Medium\'\]{font-family:'JetBrains Mono',monospace;font-weight:500;font-style:normal}
+.case .font-\[\'Onest\:Bold\'\]{font-family:'Onest',sans-serif;font-weight:700;font-style:normal}
+.case .font-\[\'Onest\:Medium\'\]{font-family:'Onest',sans-serif;font-weight:500;font-style:normal}
+.case .font-\[\'Onest\:Regular\'\]{font-family:'Onest',sans-serif;font-weight:400;font-style:normal}
+.case .font-\[\'Onest\:SemiBold\'\]{font-family:'Onest',sans-serif;font-weight:600;font-style:normal}
+.case .font-\[\'Parkinsans\:Medium\'\]{font-family:'Parkinsans','Onest',sans-serif;font-weight:500;font-style:normal}
+.case .font-\[\'Parkinsans\:Regular\'\]{font-family:'Parkinsans','Onest',sans-serif;font-weight:400;font-style:normal}
+.case .-rotate-2{rotate:calc(-1 * 2deg)}
+.case .-rotate-3{rotate:calc(-1 * 3deg)}
+.case .-scale-y-100{--tw-sy:-1;scale:var(--tw-sx,1) var(--tw-sy)}
+.case .\[word-break\:break-word\]{word-break:break-word}
+.case .absolute{position:absolute}
+.case .bg-\[\#5e5b52\]{background-color:#5e5b52}
+.case .bg-\[\#9ec74d\]{background-color:#9ec74d}
+.case .bg-\[\#f26a00\]{background-color:#f26a00}
+.case .bg-\[\#facca8\]{background-color:#facca8}
+.case .bg-\[\#fefefe\]{background-color:#fefefe}
+.case .bg-\[\#fff6e8\]{background-color:#fff6e8}
+.case .bg-\[\#fffaf2\]{background-color:#fffaf2}
+.case .bg-\[rgba\(191\,219\,140\,0\.55\)\]{background-color:rgba(191,219,140,0.55)}
+.case .bg-\[rgba\(207\,154\,146\,0\.35\)\]{background-color:rgba(207,154,146,0.35)}
+.case .bg-\[rgba\(250\,204\,168\,0\.55\)\]{background-color:rgba(250,204,168,0.55)}
+.case .bg-\[rgba\(255\,209\,26\,0\.45\)\]{background-color:rgba(255,209,26,0.45)}
+.case .bg-white{background-color:#fff}
+.case .block{display:block}
+.case .border{border-width:1px}
+.case .border-2{border-width:2px}
+.case .border-3{border-width:3px}
+.case .border-\[\#1f1e1a\]{border-color:#1f1e1a}
+.case .border-\[\#5e5b52\]{border-color:#5e5b52}
+.case .border-\[\#699407\]{border-color:#699407}
+.case .border-\[\#b1878e\]{border-color:#b1878e}
+.case .border-\[\#d9d1c7\]{border-color:#d9d1c7}
+.case .border-\[\#f26a00\]{border-color:#f26a00}
+.case .border-\[\#f98093\]{border-color:#f98093}
+.case .border-\[1\.2px\]{border-width:1.2px}
+.case .border-\[1\.5px\]{border-width:1.5px}
+.case .border-\[var\(--stroke\,\#916e59\)\]{border-color:var(--stroke,#916e59)}
+.case .border-dashed{border-style:dashed}
+.case .border-l-3{border-left-width:3px}
+.case .border-l-4{border-left-width:4px}
+.case .border-solid{border-style:solid}
+.case .content-center{align-content:center}
+.case .content-start{align-content:flex-start}
+.case .content-stretch{align-content:stretch}
+.case .drop-shadow-\[0px_6px_10px_rgba\(94\,77\,51\,0\.12\)\]{--tw-drop:drop-shadow(0px 6px 10px rgba(94,77,51,0.12));filter:var(--tw-blur,) var(--tw-drop)}
+.case .drop-shadow-\[0px_6px_12px_rgba\(94\,77\,51\,0\.1\)\]{--tw-drop:drop-shadow(0px 6px 12px rgba(94,77,51,0.1));filter:var(--tw-blur,) var(--tw-drop)}
+.case .flex{display:flex}
+.case .flex-\[1_0_0\]{flex:1 0 0}
+.case .flex-col{flex-direction:column}
+.case .flex-none{flex:none}
+.case .flex-wrap{flex-wrap:wrap}
+.case .font-bold{font-weight:700}
+.case .font-medium{font-weight:500}
+.case .font-normal{font-weight:400}
+.case .font-semibold{font-weight:600}
+.case .gap-\[10px\]{gap:10px}
+.case .gap-\[10px_8px\]{gap:10px 8px}
+.case .gap-\[12px\]{gap:12px}
+.case .gap-\[14px\]{gap:14px}
+.case .gap-\[14px_12px\]{gap:14px 12px}
+.case .gap-\[16px\]{gap:16px}
+.case .gap-\[20px\]{gap:20px}
+.case .gap-\[22px\]{gap:22px}
+.case .gap-\[2px\]{gap:2px}
+.case .gap-\[48px\]{gap:48px}
+.case .gap-\[4px\]{gap:4px}
+.case .gap-\[6px\]{gap:6px}
+.case .gap-\[7px\]{gap:7px}
+.case .gap-\[8px\]{gap:8px}
+.case .h-\[1\.5px\]{height:1.5px}
+.case .h-\[104\.673px\]{height:104.673px}
+.case .h-\[107px\]{height:107px}
+.case .h-\[114\.888px\]{height:114.888px}
+.case .h-\[119\.164px\]{height:119.164px}
+.case .h-\[131px\]{height:131px}
+.case .h-\[14\.74px\]{height:14.74px}
+.case .h-\[14px\]{height:14px}
+.case .h-\[159\.8px\]{height:159.8px}
+.case .h-\[162px\]{height:162px}
+.case .h-\[165px\]{height:165px}
+.case .h-\[166px\]{height:166px}
+.case .h-\[168\.551px\]{height:168.551px}
+.case .h-\[168\.751px\]{height:168.751px}
+.case .h-\[169\.75px\]{height:169.75px}
+.case .h-\[17\.04px\]{height:17.04px}
+.case .h-\[173px\]{height:173px}
+.case .h-\[174px\]{height:174px}
+.case .h-\[176\.15px\]{height:176.15px}
+.case .h-\[18\.506px\]{height:18.506px}
+.case .h-\[181px\]{height:181px}
+.case .h-\[183\.84px\]{height:183.84px}
+.case .h-\[183px\]{height:183px}
+.case .h-\[184\.766px\]{height:184.766px}
+.case .h-\[184px\]{height:184px}
+.case .h-\[190\.402px\]{height:190.402px}
+.case .h-\[20\.97px\]{height:20.97px}
+.case .h-\[20px\]{height:20px}
+.case .h-\[21px\]{height:21px}
+.case .h-\[22px\]{height:22px}
+.case .h-\[23\.774px\]{height:23.774px}
+.case .h-\[236px\]{height:236px}
+.case .h-\[24\.925px\]{height:24.925px}
+.case .h-\[26\.366px\]{height:26.366px}
+.case .h-\[293\.109px\]{height:293.109px}
+.case .h-\[293\.512px\]{height:293.512px}
+.case .h-\[293px\]{height:293px}
+.case .h-\[294\.246px\]{height:294.246px}
+.case .h-\[294px\]{height:294px}
+.case .h-\[297\.272px\]{height:297.272px}
+.case .h-\[31\.403px\]{height:31.403px}
+.case .h-\[31\.612px\]{height:31.612px}
+.case .h-\[31\.822px\]{height:31.822px}
+.case .h-\[32\.569px\]{height:32.569px}
+.case .h-\[334px\]{height:334px}
+.case .h-\[340\.574px\]{height:340.574px}
+.case .h-\[340\.87px\]{height:340.87px}
+.case .h-\[343\.14px\]{height:343.14px}
+.case .h-\[343\.437px\]{height:343.437px}
+.case .h-\[344\.384px\]{height:344.384px}
+.case .h-\[345\.601px\]{height:345.601px}
+.case .h-\[35\.039px\]{height:35.039px}
+.case .h-\[35\.362px\]{height:35.362px}
+.case .h-\[350\.64\%\]{height:350.64%}
+.case .h-\[351\.115px\]{height:351.115px}
+.case .h-\[351\.187px\]{height:351.187px}
+.case .h-\[361\.72\%\]{height:361.72%}
+.case .h-\[3px\]{height:3px}
+.case .h-\[40\.925px\]{height:40.925px}
+.case .h-\[411\.33\%\]{height:411.33%}
+.case .h-\[431\.09\%\]{height:431.09%}
+.case .h-\[437\.66\%\]{height:437.66%}
+.case .h-\[443\.57\%\]{height:443.57%}
+.case .h-\[484\.35\%\]{height:484.35%}
+.case .h-\[668\.45\%\]{height:668.45%}
+.case .h-\[67px\]{height:67px}
+.case .h-\[68px\]{height:68px}
+.case .h-\[70\.212px\]{height:70.212px}
+.case .h-\[701\.26\%\]{height:701.26%}
+.case .h-\[71px\]{height:71px}
+.case .h-\[8\.683px\]{height:8.683px}
+.case .h-\[81\.787px\]{height:81.787px}
+.case .h-\[83px\]{height:83px}
+.case .h-\[87px\]{height:87px}
+.case .h-\[90\.412px\]{height:90.412px}
+.case .h-\[901\.43\%\]{height:901.43%}
+.case .h-\[904\.98\%\]{height:904.98%}
+.case .h-\[96\.755px\]{height:96.755px}
+.case .h-\[972\.65\%\]{height:972.65%}
+.case .h-\[98px\]{height:98px}
+.case .h-\[99\.569px\]{height:99.569px}
+.case .h-full{height:100%}
+.case .h-px{height:1px}
+.case .inset-0{inset:0}
+.case .inset-\[-0\.45\%_-0\.52\%\]{inset:-0.45% -0.52%}
+.case .inset-\[-0\.52\%\]{inset:-0.52%}
+.case .inset-\[-2\.14\%_-2\.96\%_-4\.12\%_-2\.94\%\]{inset:-2.14% -2.96% -4.12% -2.94%}
+.case .inset-\[-2\.7\%_-0\.87\%_-2\.8\%_-0\.51\%\]{inset:-2.7% -0.87% -2.8% -0.51%}
+.case .inset-\[-82\.41\%_-0\.4\%_-94\.5\%_-0\.39\%\]{inset:-82.41% -0.4% -94.5% -0.39%}
+.case .inset-\[-82\.42\%_-0\.31\%_-94\.55\%_-0\.3\%\]{inset:-82.42% -0.31% -94.55% -0.3%}
+.case .inset-\[-82\.43\%_-0\.2\%_-94\.59\%_-0\.2\%\]{inset:-82.43% -0.2% -94.59% -0.2%}
+.case .inset-\[-82\.43\%_-0\.21\%_-94\.59\%_-0\.21\%\]{inset:-82.43% -0.21% -94.59% -0.21%}
+.case .inset-\[-82\.43\%_-0\.24\%_-94\.58\%_-0\.24\%\]{inset:-82.43% -0.24% -94.58% -0.24%}
+.case .inset-\[-98\.09\%_-0\.73\%_-112\.84\%_-0\.67\%\]{inset:-98.09% -0.73% -112.84% -0.67%}
+.case .inset-\[-98\.16\%_-0\.41\%_-113\.16\%_-0\.4\%\]{inset:-98.16% -0.41% -113.16% -0.4%}
+.case .inset-\[0_-1\%\]{inset:0 -1%}
+.case .inset-\[0_-1\.44\%_0_-3\.93\%\]{inset:0 -1.44% 0 -3.93%}
+.case .inset-\[0_4\.4px_4px_0\]{inset:0 4.4px 4px 0}
+.case .inset-\[0_4\.5px_4px_0\]{inset:0 4.5px 4px 0}
+.case .inset-\[0_4\.6px_4px_0\]{inset:0 4.6px 4px 0}
+.case .items-center{align-items:center}
+.case .items-start{align-items:flex-start}
+.case .justify-between{justify-content:space-between}
+.case .justify-center{justify-content:center}
+.case .leading-\[0\]{line-height:0}
+.case .leading-\[1\.12\]{line-height:1.12}
+.case .leading-\[1\.16\]{line-height:1.16}
+.case .leading-\[1\.1\]{line-height:1.1}
+.case .leading-\[1\.35\]{line-height:1.35}
+.case .leading-\[1\.3\]{line-height:1.3}
+.case .leading-\[1\.4\]{line-height:1.4}
+.case .leading-\[1\.5\]{line-height:1.5}
+.case .leading-\[1\.6\]{line-height:1.6}
+.case .leading-\[26px\]{line-height:26px}
+.case .leading-\[34px\]{line-height:34px}
+.case .leading-\[normal\]{line-height:normal}
+.case .leading-none{line-height:1}
+.case .left-0{left:0}
+.case .left-\[-0\.34px\]{left:-0.34px}
+.case .left-\[-1\.79px\]{left:-1.79px}
+.case .left-\[-106\.37\%\]{left:-106.37%}
+.case .left-\[-111\.74\%\]{left:-111.74%}
+.case .left-\[-199\.04\%\]{left:-199.04%}
+.case .left-\[-248\.63\%\]{left:-248.63%}
+.case .left-\[-274\.14\%\]{left:-274.14%}
+.case .left-\[-276\.37\%\]{left:-276.37%}
+.case .left-\[-2px\]{left:-2px}
+.case .left-\[-355\.43\%\]{left:-355.43%}
+.case .left-\[-388\.85\%\]{left:-388.85%}
+.case .left-\[-4\.42\%\]{left:-4.42%}
+.case .left-\[-4\.64px\]{left:-4.64px}
+.case .left-\[-4px\]{left:-4px}
+.case .left-\[-7\.21\%\]{left:-7.21%}
+.case .left-\[-80\.28\%\]{left:-80.28%}
+.case .left-\[10\.6px\]{left:10.6px}
+.case .left-\[10\.73px\]{left:10.73px}
+.case .left-\[1005px\]{left:1005px}
+.case .left-\[11\.46px\]{left:11.46px}
+.case .left-\[11\.74px\]{left:11.74px}
+.case .left-\[13\.48px\]{left:13.48px}
+.case .left-\[14px\]{left:14px}
+.case .left-\[21\.97px\]{left:21.97px}
+.case .left-\[238\.85px\]{left:238.85px}
+.case .left-\[253\.38px\]{left:253.38px}
+.case .left-\[257px\]{left:257px}
+.case .left-\[338px\]{left:338px}
+.case .left-\[38\.85px\]{left:38.85px}
+.case .left-\[430px\]{left:430px}
+.case .left-\[475px\]{left:475px}
+.case .left-\[4px\]{left:4px}
+.case .left-\[50\.08px\]{left:50.08px}
+.case .left-\[502px\]{left:502px}
+.case .left-\[504px\]{left:504px}
+.case .left-\[624px\]{left:624px}
+.case .left-\[66\.56px\]{left:66.56px}
+.case .left-\[6px\]{left:6px}
+.case .left-\[88\.55px\]{left:88.55px}
+.case .left-\[8px\]{left:8px}
+.case .left-\[986px\]{left:986px}
+.case .left-\[999px\]{left:999px}
+.case .max-w-none{max-width:none}
+.case .mb-0{margin-bottom:0}
+.case .min-w-full{min-width:100%}
+.case .min-w-px{min-width:1px}
+.case .mix-blend-luminosity{mix-blend-mode:luminosity}
+.case .mix-blend-multiply{mix-blend-mode:multiply}
+.case .object-cover{object-fit:cover}
+.case .overflow-clip{overflow:clip}
+.case .overflow-hidden{overflow:hidden}
+.case .p-\[22px\]{padding:22px}
+.case .pb-\[14px\]{padding-bottom:14px}
+.case .pb-\[20px\]{padding-bottom:20px}
+.case .pb-\[22px\]{padding-bottom:22px}
+.case .pb-\[24px\]{padding-bottom:24px}
+.case .pl-\[10px\]{padding-left:10px}
+.case .pl-\[120px\]{padding-left:120px}
+.case .pl-\[170px\]{padding-left:170px}
+.case .pl-\[18px\]{padding-left:18px}
+.case .pl-\[20px\]{padding-left:20px}
+.case .pl-\[4px\]{padding-left:4px}
+.case .pointer-events-none{pointer-events:none}
+.case .pr-\[16px\]{padding-right:16px}
+.case .pr-\[18px\]{padding-right:18px}
+.case .pt-\[18px\]{padding-top:18px}
+.case .pt-\[20px\]{padding-top:20px}
+.case .pt-\[22px\]{padding-top:22px}
+.case .pt-\[6px\]{padding-top:6px}
+.case .px-\[10px\]{padding-left:10px;padding-right:10px}
+.case .px-\[12px\]{padding-left:12px;padding-right:12px}
+.case .px-\[20px\]{padding-left:20px;padding-right:20px}
+.case .px-\[22px\]{padding-left:22px;padding-right:22px}
+.case .px-\[24px\]{padding-left:24px;padding-right:24px}
+.case .py-\[16px\]{padding-top:16px;padding-bottom:16px}
+.case .py-\[18px\]{padding-top:18px;padding-bottom:18px}
+.case .py-\[28px\]{padding-top:28px;padding-bottom:28px}
+.case .py-\[4px\]{padding-top:4px;padding-bottom:4px}
+.case .py-\[5px\]{padding-top:5px;padding-bottom:5px}
+.case .py-\[7px\]{padding-top:7px;padding-bottom:7px}
+.case .py-\[8px\]{padding-top:8px;padding-bottom:8px}
+.case .relative{position:relative}
+.case .rotate-1{rotate:1deg}
+.case .rotate-180{rotate:180deg}
+.case .rotate-2{rotate:2deg}
+.case .rotate-3{rotate:3deg}
+.case .rotate-\[-1\.5deg\]{rotate:-1.5deg}
+.case .rotate-\[-1\.8deg\]{rotate:-1.8deg}
+.case .rotate-\[-13\.22deg\]{rotate:-13.22deg}
+.case .rotate-\[-175\.39deg\]{rotate:-175.39deg}
+.case .rotate-\[-2\.5deg\]{rotate:-2.5deg}
+.case .rotate-\[-2\.71deg\]{rotate:-2.71deg}
+.case .rotate-\[-3\.28deg\]{rotate:-3.28deg}
+.case .rotate-\[0\.29deg\]{rotate:0.29deg}
+.case .rotate-\[1\.4deg\]{rotate:1.4deg}
+.case .rotate-\[10\.02deg\]{rotate:10.02deg}
+.case .rotate-\[4\.37deg\]{rotate:4.37deg}
+.case .rotate-\[4\.77deg\]{rotate:4.77deg}
+.case .rotate-\[7\.01deg\]{rotate:7.01deg}
+.case .rotate-\[9\.96deg\]{rotate:9.96deg}
+.case .rounded-\[10px\]{border-radius:10px}
+.case .rounded-\[12px\]{border-radius:12px}
+.case .rounded-\[14px\]{border-radius:14px}
+.case .rounded-\[16px\]{border-radius:16px}
+.case .rounded-\[18px\]{border-radius:18px}
+.case .rounded-\[2px\]{border-radius:2px}
+.case .rounded-\[4px\]{border-radius:4px}
+.case .rounded-\[6px\]{border-radius:6px}
+.case .rounded-\[7px\]{border-radius:7px}
+.case .rounded-\[999px\]{border-radius:999px}
+.case .self-stretch{align-self:stretch}
+.case .shadow-\[0px_4px_12px_0px_rgba\(94\,77\,51\,0\.14\)\]{box-shadow:0px 4px 12px 0px rgba(94,77,51,0.14)}
+.case .shadow-\[0px_6px_20px_0px_rgba\(94\,77\,51\,0\.12\)\]{box-shadow:0px 6px 20px 0px rgba(94,77,51,0.12)}
+.case .shrink-0{flex-shrink:0}
+.case .size-\[40px\]{width:40px;height:40px}
+.case .size-\[7px\]{width:7px;height:7px}
+.case .size-full{width:100%;height:100%}
+.case .sticky{position:sticky}
+.case .text-\[\#1f1e1a\]{color:#1f1e1a}
+.case .text-\[\#2b2e42\]{color:#2b2e42}
+.case .text-\[\#384704\]{color:#384704}
+.case .text-\[\#51443c\]{color:#51443c}
+.case .text-\[\#5e5b52\]{color:#5e5b52}
+.case .text-\[\#699407\]{color:#699407}
+.case .text-\[\#6fa83f\]{color:#6fa83f}
+.case .text-\[\#f26a00\]{color:#f26a00}
+.case .text-\[\#f98093\]{color:#f98093}
+.case .text-\[11px\]{font-size:11px}
+.case .text-\[12px\]{font-size:12px}
+.case .text-\[14px\]{font-size:14px}
+.case .text-\[15px\]{font-size:15px}
+.case .text-\[16px\]{font-size:16px}
+.case .text-\[17px\]{font-size:17px}
+.case .text-\[18px\]{font-size:18px}
+.case .text-\[19px\]{font-size:19px}
+.case .text-\[20px\]{font-size:20px}
+.case .text-\[21px\]{font-size:21px}
+.case .text-\[22px\]{font-size:22px}
+.case .text-\[23px\]{font-size:23px}
+.case .text-\[24px\]{font-size:24px}
+.case .text-\[26px\]{font-size:26px}
+.case .text-\[27px\]{font-size:27px}
+.case .text-\[28px\]{font-size:28px}
+.case .text-\[30px\]{font-size:30px}
+.case .text-\[32px\]{font-size:32px}
+.case .text-\[38px\]{font-size:38px}
+.case .text-\[46px\]{font-size:46px}
+.case .text-\[64px\]{font-size:64px}
+.case .text-\[72px\]{font-size:72px}
+.case .text-\[color\:var\(--zesti-orange-zest\,\#f56500\)\]{color:var(--zesti-orange-zest,#f56500)}
+.case .text-center{text-align:center}
+.case .text-white{color:#fff}
+.case .top-0{top:0}
+.case .top-\[-1\.3px\]{top:-1.3px}
+.case .top-\[-114\.27\%\]{top:-114.27%}
+.case .top-\[-11px\]{top:-11px}
+.case .top-\[-121\.31\%\]{top:-121.31%}
+.case .top-\[-122\.21\%\]{top:-122.21%}
+.case .top-\[-126\.17\%\]{top:-126.17%}
+.case .top-\[-182\.05\%\]{top:-182.05%}
+.case .top-\[-183\.69\%\]{top:-183.69%}
+.case .top-\[-20\.29\%\]{top:-20.29%}
+.case .top-\[-261\.72\%\]{top:-261.72%}
+.case .top-\[-263\.68\%\]{top:-263.68%}
+.case .top-\[-28\.41px\]{top:-28.41px}
+.case .top-\[-3\.72px\]{top:-3.72px}
+.case .top-\[-372\.6\%\]{top:-372.6%}
+.case .top-\[-401\.65\%\]{top:-401.65%}
+.case .top-\[-44px\]{top:-44px}
+.case .top-\[-47\.41px\]{top:-47.41px}
+.case .top-\[-49px\]{top:-49px}
+.case .top-\[-552\.86\%\]{top:-552.86%}
+.case .top-\[-70\.14\%\]{top:-70.14%}
+.case .top-\[-8\.51px\]{top:-8.51px}
+.case .top-\[0\.02px\]{top:0.02px}
+.case .top-\[0\.68px\]{top:0.68px}
+.case .top-\[100px\]{top:100px}
+.case .top-\[103px\]{top:103px}
+.case .top-\[112px\]{top:112px}
+.case .top-\[12\.73px\]{top:12.73px}
+.case .top-\[129px\]{top:129px}
+.case .top-\[15\.37px\]{top:15.37px}
+.case .top-\[155px\]{top:155px}
+.case .top-\[16\.52px\]{top:16.52px}
+.case .top-\[2\.04px\]{top:2.04px}
+.case .top-\[202px\]{top:202px}
+.case .top-\[24px\]{top:24px}
+.case .top-\[3655px\]{top:3655px}
+.case .top-\[3869\.85px\]{top:3869.85px}
+.case .top-\[43\.33px\]{top:43.33px}
+.case .top-\[43px\]{top:43px}
+.case .top-\[4857px\]{top:4857px}
+.case .top-\[4px\]{top:4px}
+.case .top-\[5\.6px\]{top:5.6px}
+.case .top-\[6199px\]{top:6199px}
+.case .top-\[77px\]{top:77px}
+.case .top-\[84px\]{top:84px}
+.case .top-\[85\.2px\]{top:85.2px}
+.case .top-\[8px\]{top:8px}
+.case .top-\[9\.52px\]{top:9.52px}
+.case .tracking-\[-0\.32px\]{letter-spacing:-0.32px}
+.case .tracking-\[-0\.76px\]{letter-spacing:-0.76px}
+.case .tracking-\[-2\.16px\]{letter-spacing:-2.16px}
+.case .tracking-\[0\.66px\]{letter-spacing:0.66px}
+.case .tracking-\[0\.96px\]{letter-spacing:0.96px}
+.case .w-\[101\.209px\]{width:101.209px}
+.case .w-\[103\.796px\]{width:103.796px}
+.case .w-\[104\.914px\]{width:104.914px}
+.case .w-\[109\.6px\]{width:109.6px}
+.case .w-\[10px\]{width:10px}
+.case .w-\[110\.91px\]{width:110.91px}
+.case .w-\[117\.536px\]{width:117.536px}
+.case .w-\[12\.5px\]{width:12.5px}
+.case .w-\[124\.424px\]{width:124.424px}
+.case .w-\[125px\]{width:125px}
+.case .w-\[135\.093px\]{width:135.093px}
+.case .w-\[145\.311px\]{width:145.311px}
+.case .w-\[147\.84px\]{width:147.84px}
+.case .w-\[147px\]{width:147px}
+.case .w-\[149\.298px\]{width:149.298px}
+.case .w-\[14px\]{width:14px}
+.case .w-\[150px\]{width:150px}
+.case .w-\[155\.921px\]{width:155.921px}
+.case .w-\[156px\]{width:156px}
+.case .w-\[158\.781px\]{width:158.781px}
+.case .w-\[158\.864px\]{width:158.864px}
+.case .w-\[159px\]{width:159px}
+.case .w-\[161\.794px\]{width:161.794px}
+.case .w-\[161\.879px\]{width:161.879px}
+.case .w-\[162\.337px\]{width:162.337px}
+.case .w-\[162\.629px\]{width:162.629px}
+.case .w-\[164\.462px\]{width:164.462px}
+.case .w-\[165\.275px\]{width:165.275px}
+.case .w-\[165\.43\%\]{width:165.43%}
+.case .w-\[167\.708px\]{width:167.708px}
+.case .w-\[168px\]{width:168px}
+.case .w-\[171px\]{width:171px}
+.case .w-\[1730\.1\%\]{width:1730.1%}
+.case .w-\[173px\]{width:173px}
+.case .w-\[175px\]{width:175px}
+.case .w-\[180\.63px\]{width:180.63px}
+.case .w-\[182\.095px\]{width:182.095px}
+.case .w-\[186\.588px\]{width:186.588px}
+.case .w-\[186\.667px\]{width:186.667px}
+.case .w-\[186\.7px\]{width:186.7px}
+.case .w-\[187\.5px\]{width:187.5px}
+.case .w-\[192\.974px\]{width:192.974px}
+.case .w-\[204\.85px\]{width:204.85px}
+.case .w-\[211\.74\%\]{width:211.74%}
+.case .w-\[228px\]{width:228px}
+.case .w-\[250px\]{width:250px}
+.case .w-\[287\.398px\]{width:287.398px}
+.case .w-\[287px\]{width:287px}
+.case .w-\[292px\]{width:292px}
+.case .w-\[295\.232px\]{width:295.232px}
+.case .w-\[327px\]{width:327px}
+.case .w-\[345px\]{width:345px}
+.case .w-\[359px\]{width:359px}
+.case .w-\[400px\]{width:400px}
+.case .w-\[405\.349px\]{width:405.349px}
+.case .w-\[423\.779px\]{width:423.779px}
+.case .w-\[424\.46\%\]{width:424.46%}
+.case .w-\[425\.545px\]{width:425.545px}
+.case .w-\[440px\]{width:440px}
+.case .w-\[442\.966px\]{width:442.966px}
+.case .w-\[445\.3\%\]{width:445.3%}
+.case .w-\[450\.11\%\]{width:450.11%}
+.case .w-\[462\.894px\]{width:462.894px}
+.case .w-\[465\.211px\]{width:465.211px}
+.case .w-\[46px\]{width:46px}
+.case .w-\[47\.664px\]{width:47.664px}
+.case .w-\[474\.56\%\]{width:474.56%}
+.case .w-\[496\.59\%\]{width:496.59%}
+.case .w-\[511\.75\%\]{width:511.75%}
+.case .w-\[548px\]{width:548px}
+.case .w-\[564px\]{width:564px}
+.case .w-\[565\.86px\]{width:565.86px}
+.case .w-\[566\.454px\]{width:566.454px}
+.case .w-\[573\.72\%\]{width:573.72%}
+.case .w-\[60\.116px\]{width:60.116px}
+.case .w-\[600px\]{width:600px}
+.case .w-\[62\.5px\]{width:62.5px}
+.case .w-\[68px\]{width:68px}
+.case .w-\[76px\]{width:76px}
+.case .w-\[81\.747px\]{width:81.747px}
+.case .w-\[83\.474px\]{width:83.474px}
+.case .w-\[84\.531px\]{width:84.531px}
+.case .w-\[84\.584px\]{width:84.584px}
+.case .w-\[84px\]{width:84px}
+.case .w-\[85\.008px\]{width:85.008px}
+.case .w-\[85\.036px\]{width:85.036px}
+.case .w-\[86\.17px\]{width:86.17px}
+.case .w-\[8px\]{width:8px}
+.case .w-\[96\.326px\]{width:96.326px}
+.case .w-\[98\.165px\]{width:98.165px}
+.case .w-\[98\.917px\]{width:98.917px}
+.case .w-\[99\.376px\]{width:99.376px}
+.case .w-\[99\.385px\]{width:99.385px}
+.case .w-\[9px\]{width:9px}
+.case .w-\[min-content\]{width:min-content}
+.case .w-full{width:100%}
+.case .whitespace-nowrap{white-space:nowrap}

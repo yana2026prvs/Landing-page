@@ -19,8 +19,8 @@ body {
   font-family: 'Parkinsans', system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
-p, h1, h2, ul, figure { margin: 0; padding: 0; }
-ul { list-style: none; }
+p, h1, h2, ul, ol, figure { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
 a { color: inherit; }
 img { display: block; }
 
@@ -364,4 +364,62 @@ img { display: block; }
 
 @media (prefers-reduced-motion: reduce) {
   .tab, .btn, .contact__link { transition: none; }
+}
+
+/* ---------- Works spread ---------- */
+.page[data-spread="works"] { --grid-line: #f9d3d9; }
+
+.works-title {
+  width: 738.575px;
+  font-family: 'Kalam', cursive;
+  font-weight: 400; font-size: 42px; line-height: normal;
+  color: var(--pistachio);
+}
+
+.contents {
+  position: absolute;
+  width: 479px;
+  display: flex; flex-direction: column; gap: 6px;
+}
+.row {
+  display: flex; align-items: center; gap: 12px;
+  height: 40px; padding: 0 12px;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: background-color .2s ease;
+}
+.row--featured { background: rgba(162, 220, 31, .4); }
+a.row:hover { background: rgba(162, 220, 31, .55); }
+a.row:focus-visible { outline: 2px solid var(--pistachio); outline-offset: 2px; }
+.row__num {
+  flex: none; width: 22px;
+  font-family: 'JetBrains Mono', monospace; font-weight: 500; font-size: 14px; line-height: 17px;
+  color: var(--ink-secondary);
+}
+.row__title {
+  flex: none; white-space: nowrap;
+  font-weight: 600; font-size: 24px; line-height: normal;
+  color: var(--ink-primary);
+}
+.row__leader { flex: 1 0 0; min-width: 1px; height: 0; position: relative; }
+.row__leader img { position: absolute; left: 0; right: 0; top: -1.5px; width: 100%; height: 1.5px; max-width: none; }
+.row__tag {
+  flex: none; white-space: nowrap;
+  font-family: 'Kalam', cursive; font-weight: 300; font-size: 16px; line-height: normal;
+  color: var(--ink-secondary);
+}
+
+.photo {
+  position: relative; display: block;
+  width: 342.436px; height: 258px;
+  border-radius: 12px;
+}
+.photo > .crop { border-radius: 12px; }
+.photo img { position: absolute; max-width: none; }
+
+.tape-cut { border-radius: 16px 5px 5px 5px; }
+
+.caption {
+  font-family: 'Caveat', cursive; font-size: 24px; line-height: normal;
+  color: var(--ink-secondary); white-space: nowrap;
 }

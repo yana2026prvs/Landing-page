@@ -22,7 +22,7 @@
 // (the next spread's page) is reflected across it.
 (function () {
   var ORDER = ['home', 'works', 'about', 'life'];
-  var TITLES = { works: 'Works', about: 'About', life: 'Life' };
+  var TITLES = { about: 'About', life: 'Life' };
   var W = 590, H = 820;
   var DURATION = 1200;
   var LIFT = 170;          // how high the corner travels mid-turn
@@ -38,6 +38,11 @@
     right: notebook.querySelector('.page--right[data-spread="home"]')
   };
   ORDER.slice(1).forEach(function (name) {
+    var built = notebook.querySelectorAll('.page[data-spread="' + name + '"]');
+    if (built.length === 2) {
+      spreads[name] = { left: built[0], right: built[1] };
+      return;
+    }
     var frag = tpl.content.cloneNode(true);
     var pages = frag.querySelectorAll('.page');
     frag.querySelector('[data-slot="title"]').textContent = TITLES[name];
