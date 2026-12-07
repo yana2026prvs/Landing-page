@@ -20,3 +20,30 @@
   if (col) Array.prototype.forEach.call(col.children, function (n, i) { n.style.setProperty('--i', Math.min(i, 4)); });
   setTimeout(function () { sheet.remove(); root.classList.remove('from-works'); }, 1400);
 })();
+
+// Going back to the Works contents: cover the content with a blank sheet; the contents
+// page picks it up at the same spot and shrinks it back into the row.
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var sheet = null;
+  window.addEventListener('pageshow', function (e) { if (e.persisted && sheet) { sheet.remove(); sheet = null; } });
+
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('.back-link, .ctab[href$="#works"]');
+    if (!a || reduce.matches || e.defaultPrevented || e.button !== 0 ||
+        e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    var vw = document.documentElement.clientWidth, vh = window.innerHeight, z = vw / 1440;
+    var top = Math.max(0, 38 * z - window.scrollY);
+    sheet = document.createElement('div');
+    sheet.className = 'exit-sheet';
+    sheet.style.cssText = 'left:' + (130 * z) + 'px;top:' + top + 'px;width:' + (1177 * z) + 'px;height:' +
+      (vh - top + 40) + 'px;--g:' + (24 * z) + 'px;--m:' + (72 * z) + 'px';
+    document.body.appendChild(sheet);
+    var cover = sheet.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 320, easing: 'ease-out', fill: 'both' });
+    cover.onfinish = function () {
+      try { sessionStorage.setItem('works-intro', JSON.stringify({ href: 'cases/zesti.html', top: top / vw })); } catch (err) {}
+      location.href = a.href;
+    };
+  });
+})();

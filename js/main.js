@@ -224,10 +224,13 @@
   window.addEventListener('hashchange', function () { go(nameFromHash()); });
 })();
 
-// ---- Works → case: the notebook zooms in and the case sheet unfolds from the row ----
+// ---- Works ⇄ case: the notebook zooms toward a contents row while a grid sheet
+// grows out of it into the case page's sheet (and shrinks back on return) ----
 (function () {
+  var root = document.documentElement;
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
   var notebook = document.querySelector('.notebook');
+  var EASE = 'cubic-bezier(.65,0,.2,1)';
   var layers = [];
 
   function cleanup() {
@@ -237,6 +240,42 @@
   }
   window.addEventListener('pageshow', function (e) { if (e.persisted) cleanup(); });
 
+  // Build the overlay layers for a row; returns the clip-paths for "row" and "sheet".
+  function stage(a, topFrac) {
+    var vw = root.clientWidth, vh = window.innerHeight;
+    var z = vw / 1440;                       // the case page is the 1440 frame zoomed to the viewport
+    var top = topFrac == null ? 38 * z : topFrac * vw;
+    var sheet = { left: 130 * z, top: top, width: 1177 * z, height: vh - top + 40 };
+    var r = a.getBoundingClientRect();
+    var nb = notebook.getBoundingClientRect();
+    var s = nb.width / notebook.offsetWidth;
+
+    notebook.style.transformOrigin =
+      ((r.left + r.width / 2 - nb.left) / s) + 'px ' + ((r.top + r.height / 2 - nb.top) / s) + 'px';
+
+    var bg = document.createElement('div');
+    bg.className = 'to-case-bg';
+    bg.innerHTML = '<img src="cases/img/case-bg.webp" alt="">';
+    bg.firstChild.style.height = (8783 * z) + 'px';
+    var paper = document.createElement('div');
+    paper.className = 'to-case-sheet';
+    paper.style.cssText = 'left:' + sheet.left + 'px;top:' + sheet.top + 'px;width:' + sheet.width + 'px;' +
+      'height:' + sheet.height + 'px;--g:' + (24 * z) + 'px;--m:' + (72 * z) + 'px';
+    paper.innerHTML = '<span class="to-case-sheet__tint"></span>';
+    document.body.appendChild(bg);
+    document.body.appendChild(paper);
+    layers.push(bg, paper);
+
+    var px = function (v) { return v.toFixed(1) + 'px'; };
+    return {
+      bg: bg, paper: paper, tint: paper.firstChild,
+      row: 'inset(' + [r.top - sheet.top, sheet.left + sheet.width - r.right,
+        sheet.top + sheet.height - r.bottom, r.left - sheet.left].map(px).join(' ') + ' round ' + px(8 * s) + ')',
+      sheet: 'inset(0px 0px 0px 0px round ' + px(8 * z) + ')'
+    };
+  }
+
+  // Leaving: row → sheet, then open the case.
   document.addEventListener('pointerenter', function (e) {
     var a = e.target.closest && e.target.closest('a.row[href]');
     if (!a || a.dataset.prefetched) return;
@@ -252,49 +291,37 @@
         e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
     cleanup();
-
-    var vw = document.documentElement.clientWidth, vh = window.innerHeight;
-    var z = vw / 1440;                       // the case page is the 1440 frame zoomed to the viewport
-    var sheet = { left: 130 * z, top: 38 * z, width: 1177 * z };
-    var r = a.getBoundingClientRect();
-    var nb = notebook.getBoundingClientRect();
-    var s = nb.width / notebook.offsetWidth;
-
-    // 1. the notebook leans in toward the chosen row
-    notebook.style.transformOrigin =
-      ((r.left + r.width / 2 - nb.left) / s) + 'px ' + ((r.top + r.height / 2 - nb.top) / s) + 'px';
+    var o = stage(a);
     notebook.animate([{ transform: 'none' }, { transform: 'scale(1.35)' }],
       { duration: 900, easing: 'cubic-bezier(.6,0,.25,1)', fill: 'forwards' });
-
-    // 2. the case background fades in behind
-    var bg = document.createElement('div');
-    bg.className = 'to-case-bg';
-    bg.innerHTML = '<img src="cases/img/case-bg.webp" alt="">';
-    bg.firstChild.style.height = (8783 * z) + 'px';
-    // 3. a grid sheet grows out of the row into the case sheet
-    var paper = document.createElement('div');
-    paper.className = 'to-case-sheet';
-    paper.style.cssText = 'left:' + sheet.left + 'px;top:' + sheet.top + 'px;width:' + sheet.width + 'px;' +
-      'height:' + (vh - sheet.top + 40) + 'px;--g:' + (24 * z) + 'px;--m:' + (72 * z) + 'px';
-    paper.innerHTML = '<span class="to-case-sheet__tint"></span>';
-    document.body.appendChild(bg);
-    document.body.appendChild(paper);
-    layers.push(bg, paper);
-
-    var from = 'inset(' + [r.top - sheet.top, sheet.left + sheet.width - r.right,
-      sheet.top + (vh - sheet.top + 40) - r.bottom, r.left - sheet.left].map(function (v) { return v.toFixed(1) + 'px'; }).join(' ') +
-      ' round ' + (8 * s).toFixed(1) + 'px)';
-    var to = 'inset(0px 0px 0px 0px round ' + (8 * z).toFixed(1) + 'px)';
-
-    bg.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 500, delay: 300, easing: 'ease', fill: 'both' });
-    paper.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, delay: 60, easing: 'ease-out', fill: 'both' });
-    paper.firstChild.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 400, delay: 200, easing: 'ease-out', fill: 'both' });
-    var grow = paper.animate([{ clipPath: from }, { clipPath: to }],
-      { duration: 750, delay: 120, easing: 'cubic-bezier(.65,0,.2,1)', fill: 'both' });
-
-    grow.onfinish = function () {
-      try { sessionStorage.setItem('case-intro', '1'); } catch (err) {}
-      location.href = a.href;
-    };
+    o.bg.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 500, delay: 300, easing: 'ease', fill: 'both' });
+    o.paper.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, delay: 60, easing: 'ease-out', fill: 'both' });
+    o.tint.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 400, delay: 200, easing: 'ease-out', fill: 'both' });
+    o.paper.animate([{ clipPath: o.row }, { clipPath: o.sheet }], { duration: 750, delay: 120, easing: EASE, fill: 'both' })
+      .onfinish = function () {
+        try { sessionStorage.setItem('case-intro', '1'); } catch (err) {}
+        location.href = a.href;
+      };
   });
+
+  // Returning from a case (flag set in <head>): sheet → row, notebook zooms back out.
+  if (root.classList.contains('from-case')) {
+    var info = {};
+    try { info = JSON.parse(root.getAttribute('data-from-case')) || {}; } catch (err) {}
+    var back = info.href;
+    var rows = Array.prototype.slice.call(document.querySelectorAll('.page:not([hidden]) a.row[href]'));
+    var row = rows.filter(function (a) { return a.getAttribute('href') === back; })[0] || rows[0];
+    if (row) {
+      var o = stage(row, typeof info.top === 'number' ? info.top : null);
+      root.classList.remove('from-case');
+      notebook.animate([{ transform: 'scale(1.35)' }, { transform: 'none' }],
+        { duration: 950, delay: 80, easing: 'cubic-bezier(.5,0,.2,1)', fill: 'both' });
+      o.bg.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 500, delay: 150, easing: 'ease', fill: 'both' });
+      o.tint.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 350, delay: 450, easing: 'ease-in', fill: 'both' });
+      o.paper.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, delay: 720, easing: 'ease-in', fill: 'both' });
+      o.paper.animate([{ clipPath: o.sheet }, { clipPath: o.row }], { duration: 800, delay: 80, easing: EASE, fill: 'both' })
+        .onfinish = function () { setTimeout(cleanup, 260); };
+    }
+    root.classList.remove('from-case');
+  }
 })();
