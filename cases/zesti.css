@@ -45,22 +45,6 @@ a { color: inherit; text-decoration: none; }
 
 @media (prefers-reduced-motion: reduce) { .ctab, .back-link { transition: none; } }
 
-/* Scroll reveal (classes set by zesti.js) */
-.reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .8s cubic-bezier(.2, .8, .3, 1); }
-.reveal.is-in { opacity: 1; transform: none; }
-.sticker-pop { transition: transform .3s cubic-bezier(.3, 1.4, .5, 1); }
-.sticker-pop:hover { animation: wiggle .7s ease-in-out; }
-@keyframes wiggle {
-  0%, 100% { transform: none; }
-  20% { transform: rotate(-7deg) scale(1.06); }
-  45% { transform: rotate(6deg) scale(1.06); }
-  70% { transform: rotate(-3deg) scale(1.03); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .reveal { opacity: 1; transform: none; transition: none; }
-  .sticker-pop:hover { animation: none; }
-}
-
 /* ---- utilities compiled from the Figma export ---- */
 .case .font-\[\'Caveat\:Bold\'\]{font-family:'Caveat',cursive;font-weight:700;font-style:normal}
 .case .font-\[\'Caveat\:Regular\'\]{font-family:'Caveat',cursive;font-weight:400;font-style:normal}

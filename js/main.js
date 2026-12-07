@@ -53,48 +53,6 @@
     spreads[name] = { left: pages[0], right: pages[1] };
   });
 
-  // ---- scrapbook entrance: ink gets drawn, stickers get stuck on ----
-  var ENTER_MS = 1900;
-  Object.keys(spreads).forEach(function (name) {
-    [spreads[name].left, spreads[name].right].forEach(function (pg) {
-      var write = 0, stick = 0;
-      pg.querySelectorAll('.rot, .ink').forEach(function (n) {
-        if (n.querySelector('.fiber') || n.closest('[data-anim]')) return;
-        var kind = null;
-        if (n.matches('.ink') || n.querySelector('.ink, .greeting, .hand, .works-title, .caption')) kind = 'write';
-        else if (n.querySelector('.crop, .polaroid, .photo, .dragon')) kind = 'stick';
-        if (!kind) return;
-        n.dataset.anim = kind;
-        var d = kind === 'write' ? 80 + write++ * 140 : 450 + stick++ * 110;
-        n.style.setProperty('--d', d + 'ms');
-        if (kind === 'stick' && n.querySelector('img[src*="sticker"], .dragon')) n.dataset.hover = 'wiggle';
-        else if (kind === 'stick' && n.querySelector('.polaroid, .photo')) n.dataset.hover = 'lift';
-      });
-    });
-  });
-
-  var enterTimer = null;
-  function prepare(name) {
-    if (reduce.matches) return;
-    [spreads[name].left, spreads[name].right].forEach(function (pg) {
-      pg.classList.remove('is-enter');
-      pg.classList.add('is-pre');
-    });
-  }
-  function enter(name) {
-    if (reduce.matches) return;
-    var pages = [spreads[name].left, spreads[name].right];
-    pages.forEach(function (pg) {
-      pg.classList.remove('is-pre');
-      void pg.offsetWidth; // restart the animations
-      pg.classList.add('is-enter');
-    });
-    clearTimeout(enterTimer);
-    enterTimer = setTimeout(function () {
-      pages.forEach(function (pg) { pg.classList.remove('is-enter'); });
-    }, ENTER_MS + 600);
-  }
-
   var current = 'home';
   var busy = false;
   var queued = null;
@@ -161,7 +119,6 @@
     if (reduce.matches) { show(from, false); show(to, true); return; }
 
     busy = true;
-    prepare(to);
     var fwd = ORDER.indexOf(to) > ORDER.indexOf(from);
     var A = spreads[from], B = spreads[to];
     var front = fwd ? A.right : A.left;   // the sheet being turned (front side)
@@ -254,7 +211,6 @@
       show(to, true);
       notebook.insertBefore(B.left, B.right);
       busy = false;
-      enter(to);
       if (queued) { var q = queued; queued = null; go(q); }
     }
     frame(0);
@@ -264,10 +220,6 @@
   var start = nameFromHash();
   if (start !== 'home') { show('home', false); show(start, true); current = start; }
   setTabs(current);
-  prepare(current);
-  (document.fonts ? document.fonts.ready : Promise.resolve()).then(function () {
-    requestAnimationFrame(function () { enter(current); });
-  });
 
   window.addEventListener('hashchange', function () { go(nameFromHash()); });
 })();
