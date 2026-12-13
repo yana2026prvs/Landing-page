@@ -6,6 +6,49 @@
   window.addEventListener('resize', fit);
 })();
 
+// Stickers are placed at fixed Figma coordinates, but the English copy is shorter than the
+// Ukrainian layout they were drawn for. Keep each sticker with its section: shift it by how far
+// that section moved from where it sits in the Figma frame.
+(function () {
+  var FIGMA_TOPS = [0, 180, 601, 2350, 3024, 3640, 4841, 6173, 7666]; // story sections in the Figma frame
+  var COL_TOP = 100, SHEET_TOP = 38;
+  var col = document.querySelector('main > div');
+  var sheet = document.querySelector('.sheet');
+  if (!col || !sheet) return;
+  var sections = Array.prototype.filter.call(col.children, function (n) {
+    return getComputedStyle(n).position !== 'absolute';
+  });
+  if (sections.length !== FIGMA_TOPS.length) return;
+  var stickers = [];
+  function collect(parent, toCol) {
+    Array.prototype.forEach.call(parent.children, function (n) {
+      if (getComputedStyle(n).position !== 'absolute' || !n.querySelector('img')) return;
+      var top = parseFloat(getComputedStyle(n).top);
+      var at = top + toCol, k = 0;
+      FIGMA_TOPS.forEach(function (t, i) { if (t <= at + 60) k = i; });
+      stickers.push({ el: n, top: top, k: k });
+    });
+  }
+  collect(col, 0);
+  collect(sheet, SHEET_TOP - COL_TOP);
+  var page = document.querySelector('.case');
+  function place() {
+    var box = col.getBoundingClientRect();
+    var z = box.width / 600 || 1;
+    // the sheet ends 172px below the last section, as in Figma (frame 8377, sheet 8233 tall)
+    var end = COL_TOP + box.height / z + 172;
+    page.style.height = end + 'px';
+    sheet.style.height = (end - 144) + 'px';
+    stickers.forEach(function (s) {
+      var now = (sections[s.k].getBoundingClientRect().top - box.top) / z;
+      s.el.style.top = (s.top + now - FIGMA_TOPS[s.k]) + 'px';
+    });
+  }
+  place();
+  if (document.fonts) document.fonts.ready.then(place);
+  window.addEventListener('resize', place);
+})();
+
 // Coming from the Works contents (class set in <head>): lay a blank sheet on top, then let it fade.
 (function () {
   var root = document.documentElement;
