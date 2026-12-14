@@ -29,7 +29,7 @@ button { font: inherit; color: inherit; background: none; cursor: pointer; }
 .ctab__img .fill { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-position: bottom; }
 .ctab__crop { position: absolute; inset: 0; overflow: hidden; }
 .ctab__crop img { position: absolute; max-width: none; height: auto; }
-.ctab__label { position: absolute; top: 20px; font: 500 16px/normal 'Parkinsans', sans-serif; white-space: nowrap; rotate: .3deg; }
+.ctab__label { position: absolute; top: 20px; font: 500 16px/normal 'Parkinsans', 'Onest', sans-serif; white-space: nowrap; rotate: .3deg; }
 .ctab--active .ctab__label { font-weight: 700; }
 
 /* Paper sheet */
@@ -53,13 +53,13 @@ button { font: inherit; color: inherit; background: none; cursor: pointer; }
 .meta__name { position: relative; font: 700 72px/1 'Onest', sans-serif; letter-spacing: -2.16px; }
 .meta__name::after { content: ""; position: absolute; left: -4px; bottom: 6px; width: 250px; height: 22px; z-index: -1;
   background: var(--lime); border-radius: 3px 10px 4px 12px; rotate: -1.5deg; }
-.meta__what { margin-top: 8px; font: 400 20px/1.35 'Parkinsans', sans-serif; }
+.meta__what { margin-top: 8px; font: 400 20px/1.35 'Parkinsans', 'Onest', sans-serif; }
 .meta dl { display: flex; flex-direction: column; gap: 16px; }
-.meta dt { font: 500 12px/normal 'Parkinsans', sans-serif; letter-spacing: .96px; color: var(--ink-2); }
-.meta dd { margin-top: 4px; font: 500 17px/1.4 'Parkinsans', sans-serif; }
+.meta dt { font: 500 12px/normal 'Parkinsans', 'Onest', sans-serif; letter-spacing: .96px; color: var(--ink-2); }
+.meta dd { margin-top: 4px; font: 500 17px/1.4 'Parkinsans', 'Onest', sans-serif; }
 .chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
 .chips li { padding: 5px 10px; border: 2px solid #8a9a62; border-radius: 999px; background: #fefefe;
-  font: 500 11px/normal 'Parkinsans', sans-serif; }
+  font: 500 11px/normal 'Parkinsans', 'Onest', sans-serif; }
 
 /* Story column */
 .story { position: relative; z-index: 1; width: 600px; margin-left: 624px; padding: 100px 0 172px;
