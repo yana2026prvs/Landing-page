@@ -260,3 +260,28 @@ figcaption { font: 400 21px/1.1 'Caveat', cursive; color: var(--ink-2); }
   background-size: 100% 100%, var(--g) 100%, 100% var(--g);
   background-position: var(--m) 0, var(--g) 0, 0 var(--g);
   background-repeat: no-repeat, repeat-x, repeat-y; }
+
+/* Hero: headline, one-line summary and the metrics, lifted off the grid on a white card */
+.hero { padding: 30px 30px 28px; background: #fff; border-radius: 20px; display: flex; flex-direction: column; gap: 18px;
+  box-shadow: 0 10px 24px rgba(94,77,51,.10), 0 1px 2px rgba(94,77,51,.14); }
+.hero h1 { font-size: 36px; }
+.hero__lead { font: 500 19px/1.5 'Onest', sans-serif; color: var(--ink) !important; }
+.big-duo { display: grid; grid-template-columns: 1.15fr 1fr; gap: 14px; }
+.big { padding: 20px 20px 18px; border-radius: 16px; background: var(--lime-soft); border: 1.5px dashed var(--lime-edge); display: flex; flex-direction: column; gap: 4px; }
+.big--ink { background: var(--ink); border: 0; color: #fff; }
+.big--ink .label { color: var(--lime); }
+.big__num { font: 700 64px/1 'Onest', sans-serif; letter-spacing: -2px; color: var(--ink); }
+.big--ink .big__num { color: var(--lime); }
+.big__text { font: 700 30px/1.08 'Onest', sans-serif; letter-spacing: -.6px; color: var(--ink); }
+.big .hand { font-size: 21px; line-height: 1.1; color: var(--ink-2); }
+.big--ink .hand { color: #d9d6cc; }
+
+/* Solutions grouped into stages; screens carry short handwritten notes instead of paragraphs */
+.stage { display: flex; align-items: center; gap: 12px; margin-top: 18px; }
+.stage__chip { font: 700 12px/1 'JetBrains Mono', monospace; letter-spacing: .8px; padding: 7px 10px; border-radius: 999px; background: var(--lime); color: var(--ink); }
+.stage__title { font: 600 26px/1.2 'Onest', sans-serif; }
+.notes-under { display: grid; grid-template-columns: repeat(var(--n, 3), 1fr); gap: 12px; }
+.notes-under li { position: relative; padding-left: 16px; font: 400 21px/1.08 'Caveat', cursive; color: var(--ink); }
+.notes-under li::before { content: ""; position: absolute; left: 0; top: 7px; width: 8px; height: 8px; border-radius: 50%; background: var(--lime-edge); }
+.pain { font-size: 15px !important; line-height: 1.4; color: var(--red) !important; }
+.pain::before { content: "біль: "; font-weight: 700; }

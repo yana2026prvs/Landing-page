@@ -62,44 +62,36 @@
     <main class="story">
       <section>
         <img class="stk" src="allsave/st-note.webp" alt="" style="width:84px;right:-72px;top:-34px;rotate:8deg" width="242" height="256" loading="lazy" decoding="async">
-        <h1>Мультисиг-сховища, які може<br>погоджувати вся команда, —<br><mark>не лише Web3-експерти</mark></h1>
-      </section>
-
-      <section>
-        <h2>Про проєкт</h2>
-        <p style="max-width:570px">Allsave — це Web3-платформа, де команди тримають спільну крипту в мультисиг-сховищах і погоджують кожну транзакцію разом. <b>Я спроєктувала MVP від початку до кінця і зробила ребрендинг: дослідження, флоу, UI, нова назва і дизайн-система.</b></p>
-        <ul class="facts">
-          <li><b>6</b><span>модулів MVP</span></li>
-          <li><b>32</b><span>екрани</span></li>
-          <li><b>6</b><span>мереж</span></li>
-          <li><b>3</b><span>місяці</span></li>
-        </ul>
-        <button class="shot shot--tape" type="button"><img src="allsave/cover.webp" fetchpriority="high" alt="Обкладинка Allsave: логотип поруч з екранами головної і сховища на лаймовому фоні" width="1440" height="900" loading="lazy" decoding="async"></button>
-        <div class="duo">
-          <div class="card">
-            <p class="label">Головна метрика після запуску</p>
-            <p class="card__mid">Завершене створення сховища</p>
-            <p class="hand">скільки команд проходять візард і запускають сховище</p>
-          </div>
-          <div class="card card--plain">
-            <p class="label">Мережі</p>
-            <p class="card__mid" style="font-size:22px;line-height:1.3">Ethereum, Base, Arbitrum, Tron, Solana, Bitcoin</p>
-            <p class="hand">один інтерфейс для EVM і не-EVM</p>
+        <div class="hero">
+          <h1>Як допомогти командам <mark>без Web3-досвіду</mark> безпечно погоджувати спільні криптоплатежі</h1>
+          <p class="hero__lead">Через онбординг, візард сховища і видиме підписання я зробила мультисиг зрозумілим для нетехнічних людей — щоб більше команд доводили налаштування до кінця.</p>
+          <div class="big-duo">
+            <div class="big">
+              <p class="label">Ключова метрика</p>
+              <p class="big__text">Завершене створення сховища</p>
+              <p class="hand">частка команд, які пройшли візард і запустили сховище</p>
+            </div>
+            <div class="big big--ink">
+              <p class="label">Обсяг MVP</p>
+              <p class="big__num">32 екрани</p>
+              <p class="hand">6 модулів · 6 мереж · 3 місяці</p>
+            </div>
           </div>
         </div>
+        <button class="shot shot--tape" type="button"><img src="allsave/cover.webp" fetchpriority="high" alt="Обкладинка Allsave: логотип поруч з екранами головної і сховища на лаймовому фоні" width="1440" height="900" loading="lazy" decoding="async"></button>
       </section>
 
       <section>
         <img class="stk" src="allsave/st-fox-think.webp" alt="" style="width:120px;right:-60px;top:-40px" width="298" height="274" loading="lazy" decoding="async">
         <h2>Проблема</h2>
-        <p class="big-quote">Мультисиг-інструменти зроблені для Web3-експертів, а спільними грошима керують <mark>цілі команди</mark></p>
-        <p>Наявні інструменти показують власників, пороги й nonce як сирі терміни протоколу. Тож погодження переїжджають у чати, баланси — в таблиці, а нетехнічні співпідписанти губляться.</p>
+        <p class="big-quote">Мультисиг зроблений для Web3-експертів, а спільними грошима керують <mark>цілі команди</mark></p>
+        <p>Тож погодження живуть у чатах, баланси — в таблицях.</p>
         <div class="problem">
-          <p class="label">Ключова проблема продукту</p>
+          <p class="label">Чого бояться люди</p>
           <ul class="ticks ticks--x ticks--lg">
-            <li>Помилкова адреса чи мережа — це <b>незворотна втрата</b></li>
-            <li>Технічна мова лякає нетехнічних співпідписантів</li>
-            <li>Ніхто не бачить в одному місці, хто вже підписав і що буде далі</li>
+            <li>Помилкова адреса чи мережа — <b>гроші не повернеш</b></li>
+            <li>Owners, threshold, nonce — незрозуміла мова</li>
+            <li>Не видно, хто вже підписав і що далі</li>
           </ul>
         </div>
       </section>
@@ -107,300 +99,243 @@
       <section>
         <img class="stk" src="allsave/st-fox-figma.webp" alt="" style="width:150px;right:-86px;top:-58px" width="316" height="280" loading="lazy" decoding="async">
         <h2>Дослідження</h2>
-        <p>Я порівнювала мультисиг- і кастодіальні інструменти через одне питання: <b>чи зможе фінансова менеджерка без Web3-досвіду погодити тут платіж?</b> Revolut і Wise взяла як планку того, наскільки простими мають бути гроші.</p>
+        <p>Одне питання до кожного продукту: <b>чи погодить тут платіж людина без Web3-досвіду?</b></p>
         <div class="rivals">
-          <div class="rival"><h3>Safe</h3><p class="pro">перевірена черга підписів</p><p class="con">технічна мова, перевантажені екрани</p></div>
-          <div class="rival"><h3>Fireblocks, BitGo</h3><p class="pro">довіра рівня enterprise</p><p class="con">надто складно для невеликих команд</p></div>
-          <div class="rival"><h3>Squads</h3><p class="pro">чистий сучасний інтерфейс</p><p class="con">прив’язаний до однієї мережі</p></div>
+          <div class="rival"><h3>Safe</h3><p class="pro">черга підписів</p><p class="con">технічна мова</p></div>
+          <div class="rival"><h3>Fireblocks, BitGo</h3><p class="pro">довіра enterprise</p><p class="con">складно для малих команд</p></div>
+          <div class="rival"><h3>Squads</h3><p class="pro">чистий інтерфейс</p><p class="con">одна мережа</p></div>
           <div class="rival rival--ref"><h3>Revolut, Wise</h3><p class="pro">еталон простоти</p><p class="con">не для спільної крипти</p></div>
         </div>
-        <p class="hand hand--c">Що мене здивувало: безпека є у всіх. Але ніхто не пояснює її людською мовою</p>
         <div class="duo">
           <div class="card">
             <h3 style="font:700 30px/1 Caveat,cursive;color:var(--olive)">Що я взяла</h3>
             <ul class="ticks">
               <li>чергу підписів, як у Safe</li>
-              <li>один екран для всіх мереж</li>
-              <li>спокійні «банківські» підсумки, як у Wise</li>
-              <li>хто підписав, а не лише скільки</li>
+              <li>усі мережі на одному екрані</li>
+              <li>спокійні підсумки, як у Wise</li>
+              <li>хто підписав, а не скільки</li>
             </ul>
           </div>
           <div class="card card--red">
             <h3 style="font:700 30px/1 Caveat,cursive;color:var(--red)">Що я не беру</h3>
             <ul class="ticks ticks--x">
-              <li>nonce і сирі пороги як перше, що ти бачиш</li>
-              <li>enterprise-налаштування з десятками політик</li>
+              <li>nonce і пороги з першого екрана</li>
+              <li>десятки enterprise-політик</li>
               <li>одну мережу на акаунт</li>
-              <li>гаманець ще до того, як можна роздивитися продукт</li>
+              <li>гаманець до знайомства з продуктом</li>
             </ul>
           </div>
         </div>
       </section>
 
       <section>
-        <h3>Для кого ми проєктуємо</h3>
+        <h3>Для кого: Марта, фінансова менеджерка</h3>
         <div class="persona">
           <div class="persona__head">
             <span class="persona__ava" aria-hidden="true">М</span>
-            <div><p class="persona__name">Марта</p><p class="persona__role">Операційна і фінансова менеджерка віддаленої команди, яка частину бюджету платить у USDT та ETH</p></div>
+            <div><p class="persona__name">Марта</p><p class="persona__role">віддалена команда, частину бюджету платить у USDT і ETH; погоджує в Telegram, рахує в Google Sheets</p></div>
           </div>
-          <p>Зараз вона погоджує перекази в Telegram і веде баланси в Google Sheets.</p>
           <p class="quote">«Я не боюся крипти. Я боюся, що один хибний клік відправить гроші команди не туди — і я навіть не знатиму, хто що підписав».</p>
-          <ul class="ticks">
-            <li>жодного переказу без щонайменше двох погоджень</li>
-            <li>усі мережі й баланси на одному екрані</li>
-            <li>інтерфейс, який колеги зрозуміють за хвилину</li>
-          </ul>
         </div>
-        <p class="hand hand--r">прото-персона з брифу — після запуску перевірю її інтерв’ю</p>
+        <p class="hand hand--r">прото-персона з брифу — після запуску перевірю інтерв’ю</p>
         <h3>Де тривога найвища</h3>
-        <p>Мапа шляху показала три моменти, коли Марта найбільше боїться помилитися:</p>
         <ol class="notes">
-          <li class="note"><b>Створення сховища</b><span>хто власники і скільки має підписати?</span></li>
-          <li class="note"><b>Очікування підписів</b><span>хто ще не підписав і чи все не застрягло?</span></li>
-          <li class="note"><b>Підтвердження переказу</b><span>чи правильні адреса, сума й комісія?</span></li>
+          <li class="note"><b>Створення сховища</b><span>хто власники, скільки має підписати?</span></li>
+          <li class="note"><b>Очікування підписів</b><span>хто ще не підписав?</span></li>
+          <li class="note"><b>Підтвердження переказу</b><span>адреса, сума, комісія — правильні?</span></li>
         </ol>
       </section>
 
       <section>
         <img class="stk" src="allsave/st-fox-idea.webp" alt="" style="width:120px;right:-70px;top:-44px" width="308" height="279" loading="lazy" decoding="async">
-        <h2>Дизайн-челендж</h2>
-        <div class="hmw">
-          <p>Як перетворити механіку мультисигу — власників, пороги, підписи — на зрозумілий командний процес, щоб нетехнічні люди впевнено погоджували гроші, а <b>ніхто не міг вивести їх сам</b>?</p>
-        </div>
-        <div class="goals">
-          <div class="goal"><p class="label">01</p><h3>Швидкий старт</h3><p>Реєстрація через email; перший гаманець створюється автоматично</p></div>
-          <div class="goal"><p class="label">02</p><h3>Спільний контроль людською мовою</h3><p>Власники і «2 з 3» замість налаштувань протоколу</p></div>
-          <div class="goal"><p class="label">03</p><h3>Безпечні, прозорі транзакції</h3><p>Чіткий підсумок перед підписом і видимий статус після</p></div>
-        </div>
-      </section>
-
-      <section>
         <h2>Гіпотеза</h2>
-        <p>Піки тривоги вказували на одне: люди бояться не крипти, а того, що <b>не розуміють, що саме погоджують</b>.</p>
         <dl class="ifthen">
-          <div><dt>ЯКЩО</dt><dd>правила сховища написані людською мовою («2 з 3»), а кожен підписант бачить, хто ще має підписати,</dd></div>
+          <div><dt>ЯКЩО</dt><dd>правила сховища написані людською мовою («2 з 3»), а кожен бачить, хто ще має підписати,</dd></div>
           <div><dt>ТО</dt><dd>більше команд доведуть створення сховища до кінця, а транзакції швидше дійдуть до виконання,</dd></div>
-          <div><dt>ТОМУ ЩО</dt><dd>два найбільші ризики відвалу — це створення сховища й очікування співпідписантів, і обидва — моменти «не розумію, що буде далі».</dd></div>
+          <div><dt>ТОМУ ЩО</dt><dd>саме тут, за мапою шляху, люди найбільше бояться помилитися.</dd></div>
         </dl>
       </section>
 
       <section>
         <h2>Архітектура</h2>
-        <p>Один наскрізний шлях через шість модулів: <b>доступ → організація → управління → транзакції</b>. Кожен флоу закінчується в одному місці — транзакцією, яку підписала команда.</p>
         <div class="arch">
-          <div class="arch__col"><div class="arch__head"><small>01</small><b>Доступ</b></div><ul><li>Реєстрація і код з email</li><li>Вхід і відновлення пароля</li><li>Двофакторна автентифікація</li></ul></div>
+          <div class="arch__col"><div class="arch__head"><small>01</small><b>Доступ</b></div><ul><li>Реєстрація і код з email</li><li>Вхід і відновлення</li><li>2FA</li></ul></div>
           <div class="arch__col"><div class="arch__head"><small>02</small><b>Організація</b></div><ul><li>Головна-лаунчпад</li><li>Гаманці і сповіщення</li><li>Поповнення / виведення</li></ul></div>
-          <div class="arch__col"><div class="arch__head"><small>03</small><b>Управління</b></div><ul><li>Сховища і їхні стани</li><li>Візард створення сховища</li><li>Зміна власників і порогу</li></ul></div>
+          <div class="arch__col"><div class="arch__head"><small>03</small><b>Управління</b></div><ul><li>Сховища і стани</li><li>Візард сховища</li><li>Зміна власників і порогу</li></ul></div>
           <div class="arch__col"><div class="arch__head"><small>04</small><b>Транзакції</b></div><ul><li>Нова транзакція</li><li>Черга підписів</li><li>Відправка → виконано</li></ul></div>
         </div>
-        <p class="hand hand--c">кожен граничний стан я спершу пропрацювала у вайрфреймах: порожньо, чернетка, розгортання, відхилено, бракує коштів</p>
       </section>
 
       <section>
         <img class="stk" src="allsave/st-fox-draw.webp" alt="" style="width:130px;right:-74px;top:-52px" width="269" height="245" loading="lazy" decoding="async">
         <h2>Рішення</h2>
-        <p>Вісім рішень, кожне — проти одного страху з дослідження.</p>
+        <p>Усе побудоване навколо одного правила: <b>людина завжди бачить, що вона погоджує і хто ще має підписати</b>.</p>
 
-        <div class="sol">
-          <div class="sol__head"><span class="sol__num">01</span><h3>Онбординг без крипто-бар’єру</h3></div>
-          <div class="sol__pain"><span class="label">Проблема</span><p>Новий користувач мусить розібратися з криптогаманцем ще до того, як щось зробить.</p></div>
-          <div class="shots-2">
-            <button class="shot shot--tilt-l" type="button"><img src="allsave/on-signup.webp" alt="Екран реєстрації з email і паролем" width="619" height="387" loading="lazy" decoding="async"></button>
-            <button class="shot shot--tilt-r" type="button"><img src="allsave/on-home.webp" alt="Головна-лаунчпад із трьома кроками до першої транзакції" width="619" height="387" loading="lazy" decoding="async"></button>
-          </div>
-          <ul class="ticks ticks--dot">
-            <li>Спочатку звична реєстрація, потім Web3: email і одноразовий код</li>
-            <li>Перший гаманець <b>створюється автоматично</b></li>
-            <li>Головна працює як лаунчпад: три кроки до першої транзакції</li>
-          </ul>
+        <div class="stage"><span class="stage__chip">ЕТАП 1</span><p class="stage__title">Старт без крипто-бар’єру</p></div>
+        <p class="pain">треба розібратися з гаманцем ще до першої дії</p>
+        <div class="shots-2">
+          <button class="shot shot--tilt-l" type="button"><img src="allsave/on-signup.webp" alt="Екран реєстрації з email і паролем" width="619" height="387" loading="lazy" decoding="async"></button>
+          <button class="shot shot--tilt-r" type="button"><img src="allsave/on-home.webp" alt="Головна-лаунчпад із трьома кроками до першої транзакції" width="619" height="387" loading="lazy" decoding="async"></button>
         </div>
+        <ul class="notes-under" style="--n:2">
+          <li>звична реєстрація: email і код — гаманець створюється сам</li>
+          <li>головна-лаунчпад: три кроки до першої транзакції</li>
+        </ul>
 
-        <div class="sol">
-          <div class="sol__head"><span class="sol__num">02</span><h3>Візард сховища людською мовою</h3></div>
-          <div class="sol__pain"><span class="label">Проблема</span><p>Власники й пороги звучать як налаштування протоколу, а помилку в адресі власника не виправиш після розгортання.</p></div>
-          <button class="shot shot--tape" type="button"><img src="allsave/wz-owners.webp" alt="Створення сховища, крок 2: додавання власників із живим превʼю" width="619" height="387" loading="lazy" decoding="async"></button>
-          <button class="shot" type="button"><img src="allsave/wz-threshold.webp" alt="Створення сховища, крок 3: поріг 2 з 3" width="619" height="387" loading="lazy" decoding="async"></button>
-          <ul class="ticks ticks--dot">
-            <li>Одне рішення за раз: <b>мережа → власники → поріг</b></li>
-            <li>Живе превʼю показує, що саме створюється</li>
-            <li>Поріг — це вибір на кшталт <mark>«2 з 3»</mark>, а не число, яке треба вписати</li>
-          </ul>
-        </div>
+        <div class="stage"><span class="stage__chip">ЕТАП 2</span><p class="stage__title">Сховище людською мовою</p></div>
+        <p class="pain">пороги звучать як налаштування протоколу, а помилку в адресі не виправиш</p>
+        <button class="shot shot--tape" type="button"><img src="allsave/wz-threshold.webp" alt="Створення сховища, крок 3: поріг 2 з 3 і живе превʼю" width="619" height="387" loading="lazy" decoding="async"></button>
+        <ul class="notes-under">
+          <li>мережа → власники → поріг, одне рішення за раз</li>
+          <li>поріг — вибір <mark>«2 з 3»</mark>, а не число</li>
+          <li>живе превʼю того, що створюється</li>
+        </ul>
+        <button class="shot shot--tilt-r" type="button"><img src="allsave/full-vaults.webp" alt="Огляд сховищ: два активні і одна чернетка з кнопкою активації" width="1440" height="900" loading="lazy" decoding="async"></button>
+        <ul class="notes-under" style="--n:2">
+          <li>стан видно без відкриття: чернетка, активне, потрібна дія</li>
+          <li>сховище, що чекає на тебе, має одну дію</li>
+        </ul>
+        <button class="shot" type="button"><img src="allsave/dt-vault.webp" alt="Сторінка сховища: загальна вартість, надіслати й отримати, активи по мережах, власники" width="1280" height="801" loading="lazy" decoding="async"></button>
+        <ul class="notes-under">
+          <li>«що в нас є і хто вирішує» на одному екрані</li>
+          <li>кожен актив по мережах у крипті й доларах</li>
+          <li>поріг «2 з 3» поруч з власниками</li>
+        </ul>
 
-        <div class="sol">
-          <div class="sol__head"><span class="sol__num">03</span><h3>Стани сховищ, які читаються з першого погляду</h3></div>
-          <div class="sol__pain"><span class="label">Проблема</span><p>Коли сховищ кілька, незрозуміло, яке з них чекає саме на тебе.</p></div>
-          <button class="shot shot--tilt-r" type="button"><img src="allsave/full-vaults.webp" alt="Огляд сховищ: два активні і одна чернетка з кнопкою активації" width="1440" height="900" loading="lazy" decoding="async"></button>
-          <div class="shots-3">
-            <figure><button class="shot" type="button"><img src="allsave/st-list.webp" alt="Сховища: активні й чернетка" width="416" height="259" loading="lazy" decoding="async"></button><figcaption>активні й чернетка</figcaption></figure>
-            <figure><button class="shot" type="button"><img src="allsave/st-action.webp" alt="Сховища: потрібна дія" width="416" height="259" loading="lazy" decoding="async"></button><figcaption>потрібна дія</figcaption></figure>
-            <figure><button class="shot" type="button"><img src="allsave/st-empty.webp" alt="Сховища: порожній стан" width="416" height="259" loading="lazy" decoding="async"></button><figcaption>порожній стан</figcaption></figure>
-          </div>
-          <ul class="ticks ticks--dot">
-            <li>Чипи станів — чернетка, розгортання, активне, потрібна дія — працюють без відкриття сховища</li>
-            <li>Сховище, яке чекає на тебе, має один рядок контексту і одну дію «Переглянути»</li>
-          </ul>
-        </div>
-
-        <div class="sol">
-          <div class="sol__head"><span class="sol__num">04</span><h3>Один простір для власників, активів і подій</h3></div>
-          <div class="sol__pain"><span class="label">Проблема</span><p>Баланси в різних мережах, власники й платежі в очікуванні живуть у різних місцях.</p></div>
-          <button class="shot shot--tape" type="button"><img src="allsave/dt-vault.webp" alt="Сторінка сховища: загальна вартість, надіслати й отримати, активи по мережах, власники" width="1280" height="801" loading="lazy" decoding="async"></button>
-          <ul class="ticks ticks--dot">
-            <li>Сторінка сховища відповідає на питання <b>«що в нас є і хто вирішує»</b></li>
-            <li>Загальна вартість на бічній панелі, кожен актив по мережах у крипті й доларах</li>
-            <li>Власники і «Надіслати / Отримати» на одному екрані</li>
-          </ul>
-        </div>
-
-        <div class="sol">
-          <img class="stk" src="allsave/st-swatches.webp" alt="" style="width:96px;right:-70px;top:-30px" width="249" height="225" loading="lazy" decoding="async">
-          <div class="sol__head"><span class="sol__num">05</span><h3>Транзакції, що захищають від незворотних помилок</h3></div>
-          <div class="sol__pain"><span class="label">Проблема</span><p>Хибну адресу чи несподівану комісію вже не скасуєш, коли гроші відправлено.</p></div>
-          <button class="shot shot--tilt-l" type="button"><img src="allsave/tx-new.webp" alt="Нова транзакція: отримувач, актив, сума і превʼю з комісією" width="619" height="387" loading="lazy" decoding="async"></button>
-          <button class="shot shot--tilt-r" type="button"><img src="allsave/tx-created.webp" alt="Транзакцію створено: 1 з 2 підписано" width="619" height="387" loading="lazy" decoding="async"></button>
-          <ul class="ticks ticks--dot">
-            <li>Три кроки — отримувач → актив → сума — з живим превʼю</li>
-            <li>Адреса перевіряється під мережу, а <b>комісію видно ще до створення транзакції</b></li>
-            <li>Після відправки підпис автора вже зараховано: «1 з 2 підписано»</li>
-          </ul>
-        </div>
-
-        <div class="sol">
-          <div class="sol__head"><span class="sol__num">06</span><h3>Підписання як видимий командний процес</h3></div>
-          <div class="sol__pain"><span class="label">Проблема</span><p>Підписи збирають у чатах, тож ніхто не знає, хто ще має підписати.</p></div>
-          <button class="shot shot--tape" type="button"><img src="allsave/full-transactions.webp" alt="Історія транзакцій з аватарами власників, 1 з 2 підписано, кнопки підписати і відхилити лише там, де треба" width="1440" height="900" loading="lazy" decoding="async"></button>
-          <div class="shots-2">
-            <figure><button class="shot" type="button"><img src="allsave/full-queue.webp" alt="Черга транзакцій: що виконається наступним" width="1440" height="900" loading="lazy" decoding="async"></button><figcaption>черга показує, що виконається далі</figcaption></figure>
-            <figure><button class="shot" type="button"><img src="allsave/sg-notif.webp" alt="Панель сповіщень із підписами, що чекають на тебе" width="416" height="259" loading="lazy" decoding="async"></button><figcaption>усе, що чекає на тебе, — в одній панелі</figcaption></figure>
-          </div>
-          <ul class="ticks ticks--dot">
-            <li>Аватари власників показують, <b>хто</b> ще має підписати, а не лише скільки</li>
-            <li>«Підписати» і «Відхилити» з’являються лише там, де потрібен твій підпис; решта — тихий статус</li>
-          </ul>
-        </div>
+        <div class="stage"><span class="stage__chip">ЕТАП 3</span><p class="stage__title">Транзакція і підписи командою</p></div>
+        <p class="pain">хибну адресу чи комісію не скасуєш, а підписи збирають у чатах</p>
+        <button class="shot shot--tilt-l" type="button"><img src="allsave/tx-new.webp" alt="Нова транзакція: отримувач, актив, сума і превʼю з комісією" width="619" height="387" loading="lazy" decoding="async"></button>
+        <ul class="notes-under">
+          <li>отримувач → актив → сума</li>
+          <li>адреса перевіряється під мережу</li>
+          <li>комісію видно до створення</li>
+        </ul>
+        <button class="shot shot--tape" type="button"><img src="allsave/full-transactions.webp" alt="Історія транзакцій з аватарами власників, 1 з 2 підписано, кнопки підписати і відхилити лише там, де треба" width="1440" height="900" loading="lazy" decoding="async"></button>
+        <ul class="notes-under">
+          <li>аватари: <b>хто</b> ще не підписав</li>
+          <li>кнопки лише там, де потрібен твій підпис</li>
+          <li>згруповано по днях</li>
+        </ul>
       </section>
 
       <section>
         <img class="stk" src="allsave/st-iterate.webp" alt="" style="width:110px;right:-70px;top:-50px;rotate:6deg" width="289" height="227" loading="lazy" decoding="async">
         <h2>Як я до цього дійшла</h2>
-        <p>Перша версія таблиці транзакцій виглядала як вайрфрейм: дані-заглушки, абстрактні квадратики підписантів, статуси, схожі на кнопки. У першому хай-фай проході я дала кожному статусу свій колір — <b>і стало шумно</b>.</p>
+        <p>Перша таблиця транзакцій була схожа на вайрфрейм, а в першому хай-фай кожен статус мав свій колір — <b>стало шумно</b>.</p>
         <div class="ba">
           <figure><p class="label">До</p><button class="shot shot--tilt-l" type="button"><img src="allsave/ba-before.webp" alt="До: Transaction 1, 2, 3 з даними-заглушками і кольоровими статусами" width="632" height="395" loading="lazy" decoding="async"></button></figure>
           <figure><p class="label">Після</p><button class="shot shot--tilt-r" type="button"><img src="allsave/ba-after.webp" alt="Після: реальні операції, згруповані по днях, з одним гучним статусом" width="632" height="395" loading="lazy" decoding="async"></button></figure>
         </div>
         <ul class="lessons5">
-          <li><b>Реальні дані</b>Справжні операції, ENS-імена і суми в доларах замість «Transaction 1» і «$ 0.0»</li>
-          <li><b>Хто, а не скільки</b>Стопка аватарів замість абстрактних квадратиків</li>
-          <li><b>Дія ≠ статус</b>Кнопки є лише там, де потрібен твій підпис</li>
-          <li><b>Один гучний статус</b>Плашку має лише «Відправляється» — це єдине, що ще в процесі</li>
+          <li><b>Реальні дані</b>замість «Transaction 1» і «$ 0.0»</li>
+          <li><b>Хто, а не скільки</b>аватари замість квадратиків</li>
+          <li><b>Дія ≠ статус</b>кнопки лише для твого підпису</li>
+          <li><b>Один гучний статус</b>плашка лише в «Відправляється»</li>
         </ul>
-        <p class="hand hand--c">у фінальній таблиці лишився один сигнал: що чекає саме на тебе</p>
       </section>
 
       <section>
-        <div class="sol">
-          <div class="sol__head"><span class="sol__num">07</span><h3>Зміна правил — теж пропозиція</h3></div>
-          <div class="sol__pain"><span class="label">Проблема</span><p>Якби один власник міг сам змінити правила сховища, мультисиг втратив би сенс.</p></div>
-          <button class="shot shot--tilt-r" type="button"><img src="allsave/gv-threshold.webp" alt="Зміна сховища: новий поріг у форматі було → стане" width="619" height="387" loading="lazy" decoding="async"></button>
-          <ul class="ticks ticks--dot">
-            <li>Зміна сховища використовує знайомий візард, але нічого не застосовується одразу</li>
-            <li>Підсумок показує кожну зміну як <mark>«було → стане»</mark></li>
-            <li>Зміна стає пропозицією, яку мають підписати поточні власники</li>
-          </ul>
+        <div class="stage" style="margin-top:0"><span class="stage__chip">ЕТАП 4</span><p class="stage__title">Контроль і довіра</p></div>
+        <p class="pain">один власник не має змінювати правила сам, а вкраденого пароля не має вистачати</p>
+        <button class="shot shot--tilt-r" type="button"><img src="allsave/gv-threshold.webp" alt="Зміна сховища: новий поріг у форматі було → стане" width="619" height="387" loading="lazy" decoding="async"></button>
+        <ul class="notes-under" style="--n:2">
+          <li>зміна правил — пропозиція, яку підписують власники</li>
+          <li>кожна зміна як <mark>«було → стане»</mark></li>
+        </ul>
+        <div class="shots-2">
+          <button class="shot" type="button"><img src="allsave/tr-2fa.webp" alt="Налаштування двофакторної автентифікації" width="619" height="387" loading="lazy" decoding="async"></button>
+          <button class="shot" type="button"><img src="allsave/tr-audit.webp" alt="Журнал дій з експортом у CSV" width="619" height="387" loading="lazy" decoding="async"></button>
         </div>
-
-        <div class="sol">
-          <div class="sol__head"><span class="sol__num">08</span><h3>Довіра, яку можна перевірити</h3></div>
-          <div class="sol__pain"><span class="label">Проблема</span><p>Команді треба знати, хто що зробив, — і вкраденого пароля не має вистачати, щоб вивести гроші.</p></div>
-          <div class="shots-2">
-            <button class="shot" type="button"><img src="allsave/tr-2fa.webp" alt="Налаштування двофакторної автентифікації" width="619" height="387" loading="lazy" decoding="async"></button>
-            <button class="shot" type="button"><img src="allsave/tr-audit.webp" alt="Журнал дій з експортом у CSV" width="619" height="387" loading="lazy" decoding="async"></button>
-          </div>
-          <ul class="ticks ticks--dot">
-            <li><b>Тертя пропорційне ризику:</b> 2FA і підтвердження з назвою для руйнівних дій</li>
-            <li>Журнал підписів, змін і входів, який можна експортувати для звітності</li>
-          </ul>
-        </div>
+        <ul class="notes-under" style="--n:2">
+          <li>2FA і підтвердження для ризикованих дій</li>
+          <li>журнал дій з експортом для звітності</li>
+        </ul>
       </section>
 
       <section>
-        <img class="stk" src="allsave/st-fox-board.webp" alt="" style="width:140px;right:-80px;top:-60px" width="332" height="235" loading="lazy" decoding="async">
-        <h2>Одна історія на всіх екранах</h2>
-        <p>Перед тим як шліфувати візуал, я переглянула всі 32 екрани як одне демо продукту — і вони розповідали різні історії: <b>те саме сховище мало три різні пороги, а користувач — два email</b>. Я перебудувала контент навколо одного сценарію і одного словника.</p>
-        <div class="ai">
-          <p class="label">Робота з AI</p>
-          <p><b>Claude, підключений до Figma, перевірив усі 32 екрани</b> і застосував правила для даних, формулювань і компонентів, які я задала. Правила ставила я і переглядала кожен прохід — AI робив рутинну перевірку, рішення лишалися за мною.</p>
-        </div>
-        <p class="hand hand--r">реалістичні дані — це інструмент дизайну: заглушки ховають логічні помилки, справжні числа їх показують</p>
-      </section>
-
-      <section>
-        <h2>Мобільна: одне рішення на момент</h2>
-        <p>Співпідписанти часто погоджують термінові платежі з телефона. Тому таблиці стають картками, згрупованими по днях, а підписання відкриває <b>нижній лист із повним підсумком</b>.</p>
+        <h2>Мобільна версія</h2>
+        <p>Співпідписанти часто погоджують термінові платежі з телефона.</p>
         <button class="shot shot--tape" type="button"><img src="allsave/rs-phones.webp" alt="Три мобільні екрани: головна, сховище і нижній лист підписання транзакції" width="1300" height="872" loading="lazy" decoding="async"></button>
+        <ul class="notes-under">
+          <li>таблиці стають картками по днях</li>
+          <li>одне рішення на екран</li>
+          <li>підпис — у нижньому листі з підсумком</li>
+        </ul>
       </section>
 
       <section>
         <img class="stk" src="allsave/st-design-better.webp" alt="" style="width:110px;right:-70px;top:-50px;rotate:-6deg" width="263" height="202" loading="lazy" decoding="async">
-        <h2>Назва, знак і один гучний акцент</h2>
-        <p><b>Allsave</b> каже, що робить сховище: усе в безпеці, і кожен бере участь. Знак — це літера A з трьох окремих частин: вона складається, лише коли на місці кожен власник.</p>
-        <p>Лайм має одну роботу: бренд, «ти тут» і успіх. Чорнильний несе дії, бурштиновий позначає попередження, червоний — відхилення. Так екрани лишаються спокійними.</p>
+        <h2>Бренд і дизайн-система</h2>
+        <p><b>Allsave</b> — усе в безпеці, і кожен бере участь. Знак — літера A з трьох частин: вона складається, лише коли на місці кожен власник.</p>
         <ul class="swatches">
-          <li><i style="background:#d7f75b"></i><div><b>Лайм</b>бренд, активне, успіх</div></li>
+          <li><i style="background:#d7f75b"></i><div><b>Лайм</b>бренд, «ти тут», успіх</div></li>
           <li><i style="background:#141414"></i><div><b>Чорнильний</b>дії, текст</div></li>
-          <li><i style="background:#3a3a3a"></i><div><b>Графіт</b>другорядний текст</div></li>
+          <li><i style="background:#3a3a3a"></i><div><b>Графіт</b>другорядне</div></li>
           <li><i style="background:#ececec;background-image:linear-gradient(90deg,#dcdcdc 1px,transparent 1px),linear-gradient(#dcdcdc 1px,transparent 1px);background-size:16px 16px"></i><div><b>Полотно</b>сірий + сітка 64px</div></li>
         </ul>
-        <button class="shot" type="button"><img src="allsave/ds-tokens.webp" alt="Дизайн-система: кольори, типографіка Geist, радіуси і вайрфрейм-ілюстрації" width="1300" height="548" loading="lazy" decoding="async"></button>
         <button class="shot" type="button"><img src="allsave/ds-components.webp" alt="Компоненти: кнопки, чипи статусів, бейдж порогу, поле вводу і рядок транзакції" width="1300" height="358" loading="lazy" decoding="async"></button>
+      </section>
+
+      <section>
+        <img class="stk" src="allsave/st-fox-board.webp" alt="" style="width:140px;right:-80px;top:-60px" width="332" height="235" loading="lazy" decoding="async">
+        <h2>Робота з AI</h2>
+        <div class="ai">
+          <p class="label">Claude + Figma</p>
+          <p>Я переглянула всі 32 екрани як одне демо — і знайшла, що <b>одне сховище мало три різні пороги, а користувач — два email</b>. Claude, підключений до Figma, перевірив екрани за правилами даних і формулювань, які я задала. Кожен прохід я переглядала сама.</p>
+        </div>
       </section>
 
       <section>
         <img class="stk" src="allsave/st-fox-done.webp" alt="" style="width:130px;right:-76px;top:-66px" width="314" height="254" loading="lazy" decoding="async">
         <h2>То які результати</h2>
-        <div class="card">
-          <p class="label">Статус</p>
-          <p class="card__mid">MVP спроєктовано і передано в розробку</p>
-          <p class="hand">продукт ще не запущений, тож це метрики, за якими я стежитиму, — а не результати</p>
+        <div class="big-duo">
+          <div class="big">
+            <p class="label">Ключова метрика</p>
+            <p class="big__text">Завершене створення сховища</p>
+            <p class="hand">продукт ще не запущений — це метрика, за якою я стежитиму</p>
+          </div>
+          <div class="big big--ink">
+            <p class="label">Статус</p>
+            <p class="big__text" style="color:var(--lime)">MVP передано в розробку</p>
+            <p class="hand">32 екрани, UI-кіт і специфікації</p>
+          </div>
         </div>
-        <p>Я вимірюватиму весь шлях — від реєстрації до виконаної транзакції:</p>
         <ol class="funnel">
-          <li>Реєстрація</li><li class="sep">—</li><li>Гаманець активовано</li><li class="sep">—</li><li class="hot">Сховище створено</li><li class="sep">—</li>
-          <li>Транзакцію створено</li><li class="sep">—</li><li class="hot">Підписано командою</li><li class="sep">—</li><li>Виконано</li>
+          <li>Реєстрація</li><li class="sep">—</li><li>Гаманець</li><li class="sep">—</li><li class="hot">Сховище створено</li><li class="sep">—</li>
+          <li>Транзакція</li><li class="sep">—</li><li class="hot">Підписано командою</li><li class="sep">—</li><li>Виконано</li>
         </ol>
         <dl class="metrics">
-          <div><dt>ВЕРХНЬОРІВНЕВА</dt><dd>Частка завершених візардів створення сховища — саме тут, за гіпотезою, команди відвалюються.</dd></div>
-          <div><dt>ПОВЕДІНКОВІ</dt><dd>Час від створення транзакції до виконання; конверсія з реєстрації в активований гаманець.</dd></div>
-          <div><dt>ЗАПОБІЖНІ</dt><dd>Частка невдалих транзакцій через помилки введення — швидкість не має коштувати безпеки.</dd></div>
+          <div><dt>ВЕРХНЬОРІВНЕВА</dt><dd>Частка завершених візардів створення сховища</dd></div>
+          <div><dt>ПОВЕДІНКОВІ</dt><dd>Час від створення транзакції до виконання; конверсія з реєстрації в активований гаманець</dd></div>
+          <div><dt>ЗАПОБІЖНА</dt><dd>Частка невдалих транзакцій через помилки введення</dd></div>
         </dl>
-        <div class="card card--plain">
-          <p class="label">Що я зробила</p>
-          <ul class="ticks">
-            <li>Аналіз конкурентів, прото-персону і мапу шляху користувача</li>
-            <li>Архітектуру продукту, флоу і вайрфрейми з граничними станами</li>
-            <li>Хай-фай екрани для десктопу і мобільного</li>
-            <li>Ребрендинг: назву, логотип, систему акцентів та ілюстрації</li>
-            <li>UI-кіт зі спільними компонентами статусів і підписантів, специфікації для розробників</li>
-          </ul>
-        </div>
       </section>
 
       <section>
         <img class="stk" src="allsave/st-fox-heart.webp" alt="" style="width:110px;right:-66px;top:-44px" width="265" height="234" loading="lazy" decoding="async">
-        <h2>Чого я навчилася</h2>
+        <h2>Що я зробила і чого навчилася</h2>
+        <div class="card card--plain">
+          <p class="label">Що я зробила</p>
+          <ul class="ticks">
+            <li>Конкуренти, прото-персона, мапа шляху</li>
+            <li>Архітектура, флоу, вайрфрейми з граничними станами</li>
+            <li>Хай-фай для десктопу і мобільного</li>
+            <li>Ребрендинг: назва, логотип, акценти, ілюстрації</li>
+            <li>UI-кіт і специфікації для розробників</li>
+          </ul>
+        </div>
         <div class="learn">
           <h3>Гроші, які не повернеш, потребують іншого UX</h3>
           <ul class="ticks ticks--dot">
-            <li><b>Сповільнювати людей у правильних місцях.</b> Коли помилка незворотна, підсумок перед підписом — це функція, а не тертя.</li>
-            <li><b>Реалістичні дані — інструмент дизайну.</b> Заглушки ховають логічні помилки, справжні числа їх показують.</li>
-            <li><b>Колір потребує посадової інструкції.</b> Яскравий акцент викликає довіру, коли робить лише одну річ.</li>
+            <li><b>Сповільнювати в правильних місцях.</b> Підсумок перед підписом — це функція, а не тертя.</li>
+            <li><b>Реалістичні дані — інструмент дизайну.</b> Заглушки ховають логічні помилки.</li>
+            <li><b>Колір потребує посадової інструкції.</b> Яскравий акцент викликає довіру, коли робить одну річ.</li>
           </ul>
-          <p style="font-size:15px">Наступним кроком я б протестувала візард сховища і підписання з нетехнічними співпідписантами ще до запуску.</p>
+          <p style="font-size:15px">Наступний крок — протестувати візард і підписання з нетехнічними співпідписантами до запуску.</p>
         </div>
       </section>
     </main>
+
   </div>
   </div>
   <script src="allsave.js"></script>
