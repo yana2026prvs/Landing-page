@@ -459,6 +459,58 @@ a.row:focus-visible { outline: 2px solid var(--pistachio); outline-offset: 2px; 
   color: var(--ink-secondary); white-space: nowrap;
 }
 
+/* ---------- Life spread (js/life.js) ---------- */
+.sticker { display: block; }
+.sticker img { width: 100%; }
+
+.gym { position: absolute; left: 48px; top: 304px; width: 506px; height: 330px; }
+.gym__title { margin: 0; font-weight: 600; font-size: 32px; line-height: normal; letter-spacing: -.32px; white-space: nowrap; }
+.gym__list { position: absolute; left: -12px; top: 56px; width: 306px; display: flex; flex-direction: column; gap: 4px; }
+.gym__score { position: absolute; left: 0; top: 262px; }
+.gym__stage { position: absolute; left: 324px; top: 70px; width: 176px; height: 196px; }
+.gym__fox { position: absolute; left: 0; bottom: 0; width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; visibility: hidden; }
+.gym__fox.is-on { visibility: visible; }
+.puff--star { left: 50%; top: 45%; font-family: system-ui, sans-serif; font-size: 22px; }
+
+.tick {
+  display: flex; align-items: center; gap: 12px;
+  width: 100%; height: 44px; padding: 0 12px;
+  border: 0; border-radius: 8px; background: none;
+  font: inherit; color: var(--ink-primary); text-align: left;
+  cursor: pointer; -webkit-tap-highlight-color: transparent;
+  transition: background-color .2s ease;
+}
+.tick:focus-visible { outline: 2px solid var(--pistachio); outline-offset: 2px; }
+.tick[aria-checked="true"] { background: rgba(162, 220, 31, .4); }
+@media (hover: hover) and (pointer: fine) { .tick:not([aria-checked="true"]):hover { background: rgba(162, 220, 31, .2); } }
+.tick__box { flex: none; width: 28px; height: 28px; overflow: visible; fill: none; stroke: var(--ink-secondary); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.tick__mark { stroke: var(--pistachio); stroke-width: 3.4; stroke-dasharray: 1 2; stroke-dashoffset: 1.1; transition: stroke-dashoffset .2s cubic-bezier(.23, 1, .32, 1); }
+.tick[aria-checked="true"] .tick__mark { stroke-dashoffset: 0; }
+.tick__name { flex: 1; font-weight: 600; font-size: 22px; line-height: normal; white-space: nowrap; }
+.tick__reps { flex: none; font-family: 'Kalam', cursive; font-weight: 300; font-size: 16px; color: var(--ink-secondary); white-space: nowrap; }
+
+.pile { position: absolute; left: 150px; top: 184px; width: 291.4px; height: 366px; }
+.snap { position: absolute; inset: 0; perspective: 1100px; pointer-events: none; transition: transform .3s cubic-bezier(.23, 1, .32, 1); }
+.snap.is-top { pointer-events: auto; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.snap.is-held { cursor: grabbing; transition: none; }
+.snap__turn { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform .5s cubic-bezier(.77, 0, .175, 1); }
+.snap.is-flipped .snap__turn { transform: rotateY(180deg); }
+.snap__front, .snap__back { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.snap__front .polaroid__photo { overflow: hidden; }
+.snap__photo { width: 100%; height: 100%; object-fit: cover; }
+.snap__fox { position: absolute; left: 14%; top: 14%; width: 72%; height: 72%; object-fit: contain; }
+.snap__back {
+  display: flex; align-items: center; padding: 34px;
+  transform: rotateY(180deg);
+  border: .7px solid rgba(184, 173, 153, .4);
+  background: linear-gradient(268deg, #fffdf5 0%, #f8f3e6 70%, #efe7d7 100%);
+  box-shadow: 4px 10px 16px -3px rgba(23, 15, 10, .15), 1px 2px 2px 0 rgba(23, 15, 10, .18);
+}
+.snap__back p { font-family: 'Caveat', cursive; font-size: 32px; line-height: 1.25; color: var(--ink-secondary); transform: rotate(-2deg); }
+.pile__actions { position: absolute; left: 48px; top: 640px; display: flex; align-items: center; gap: 22px; }
+.pile__actions .btn { border: 0; background: none; font-family: inherit; cursor: pointer; }
+@media (prefers-reduced-motion: reduce) { .snap, .snap__turn, .tick__mark { transition: none; } }
+
 /* ---------- Works → case transition ---------- */
 .to-case-bg { position: fixed; inset: 0; z-index: 50; overflow: hidden; pointer-events: none; }
 .to-case-bg img { position: absolute; left: 0; top: 0; width: 100%; max-width: none; }
