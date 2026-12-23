@@ -459,6 +459,66 @@ a.row:focus-visible { outline: 2px solid var(--pistachio); outline-offset: 2px; 
   color: var(--ink-secondary); white-space: nowrap;
 }
 
+/* ---------- About spread (js/about.js) ---------- */
+.toolbox { position: absolute; left: 48px; top: 312px; width: 506px; }
+.toolbox__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 14px -8px 0; }
+.tool {
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 8px;
+  width: 100%; height: 138px; padding: 10px 8px 9px;
+  border: 0; border-radius: 12px; background: none;
+  font: inherit; font-weight: 600; font-size: 16px; line-height: normal; color: var(--ink-primary);
+  cursor: pointer; -webkit-tap-highlight-color: transparent;
+  transition: background-color .2s ease;
+}
+.tool img { width: 92px; height: 84px; object-fit: contain; }
+.tool[aria-pressed="true"] { background: rgba(162, 220, 31, .4); }
+.tool:focus-visible, .stop:focus-visible { outline: 2px solid var(--pistachio); outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) { .tool:not([aria-pressed="true"]):hover { background: rgba(162, 220, 31, .2); } }
+.toolbox__note { margin-top: 18px; white-space: normal; font-size: 27px; line-height: 1.2; }
+
+.trail { position: absolute; left: 0; top: 0; width: 590px; height: 560px; }
+.trail__svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.trail__todo { stroke: rgba(94, 91, 82, .38); stroke-width: 2.4; stroke-dasharray: 2 9; }
+.trail__done { stroke: var(--pistachio); stroke-width: 4; }
+.trail__dots circle { fill: var(--paper); stroke: var(--ink-secondary); stroke-width: 2.4; transition: fill .2s ease, stroke .2s ease; }
+.trail__dots .is-past { fill: var(--pistachio); stroke: var(--pistachio); }
+.stop {
+  position: absolute; display: flex; flex-direction: column; gap: 1px;
+  padding: 5px 10px 6px; margin: 0 -10px;
+  border: 0; border-radius: 8px; background: none;
+  font: inherit; color: var(--ink-primary); text-align: left; white-space: nowrap;
+  cursor: pointer; -webkit-tap-highlight-color: transparent;
+  transition: background-color .2s ease;
+}
+.stop[aria-pressed="true"] { background: rgba(162, 220, 31, .4); }
+@media (hover: hover) and (pointer: fine) { .stop:not([aria-pressed="true"]):hover { background: rgba(162, 220, 31, .2); } }
+.stop__year { font-family: 'Kalam', cursive; font-weight: 300; font-size: 16px; line-height: 1.2; color: var(--ink-secondary); }
+.stop__name { font-weight: 600; font-size: 22px; line-height: 1.2; }
+.trail__fox {
+  position: absolute; left: -36px; top: -66px; width: 72px; height: 68px;
+  cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+}
+.trail__fox.is-held { cursor: grabbing; }
+.trail__fox img { width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; }
+
+.jobs { position: absolute; left: 48px; top: 604px; width: 494px; height: 178px; }
+.job {
+  position: absolute; inset: 0; display: grid; grid-template-columns: 138px 1fr; gap: 20px; align-items: start;
+  padding: 18px 20px;
+  border: .7px solid rgba(184, 173, 153, .4);
+  background: linear-gradient(91.8deg, #fffef9 0%, #fbf9f0 70%, #f3ecdf 100%);
+  box-shadow: 4px 10px 16px -3px rgba(23, 15, 10, .13), 1px 2px 2px 0 rgba(23, 15, 10, .14);
+}
+.job[hidden] { display: none; }
+.job__big { font-family: 'Kalam', cursive; font-weight: 700; font-size: 50px; line-height: 1; color: var(--pistachio); }
+.job__big span { display: block; margin-top: 4px; font-weight: 300; font-size: 17px; line-height: 1.25; color: var(--ink-secondary); }
+.job__role { margin: 0; font-weight: 600; font-size: 18px; line-height: 1.3; }
+.job__dates { font-size: 14px; line-height: 1.4; color: var(--ink-secondary); }
+.job__text { margin-top: 8px; font-size: 14.5px; line-height: 1.4; color: var(--ink-secondary); }
+.job__text li + li { margin-top: 4px; }
+.job__link { display: inline-block; margin-top: 12px; font-weight: 600; font-size: 17px; color: var(--pistachio); text-underline-offset: 4px; }
+.job__link:hover { color: var(--blush); }
+
 /* ---------- Life spread (js/life.js) ---------- */
 .sticker { display: block; }
 .sticker img { width: 100%; }
