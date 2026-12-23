@@ -287,6 +287,20 @@ img { display: block; }
 
 .dragon { width: 313px; height: 313px; object-fit: cover; }
 
+/* Living dragon (js/dragon.js). Its box overlaps the buttons, so only the drawing itself is touchable */
+.rot--dragon { pointer-events: none; }
+.dragon--live, .dragon__hit { position: absolute; left: calc(50% - 156.5px); top: calc(50% - 156.5px); display: block; }
+.rot--dragon:not(.is-live) .dragon--live, .rot--dragon:not(.is-live) .dragon__hit { visibility: hidden; }
+.rot--dragon.is-live > img { visibility: hidden; }
+.dragon__hit {
+  pointer-events: auto; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  clip-path: polygon(43% 24%, 52% 10%, 70% 11%, 76% 38%, 74% 53%, 66% 66%, 82% 68%, 82% 86%, 55% 90%, 34% 86%, 30% 72%, 32% 50%, 44% 42%);
+}
+.smoke {
+  position: absolute; border-radius: 50%; opacity: 0;
+  background: radial-gradient(circle, rgba(150, 141, 138, .6), rgba(160, 151, 147, .36) 45%, rgba(150, 141, 137, 0) 70%);
+}
+
 /* ---------- Right page content ---------- */
 .polaroid {
   display: flex; flex-direction: column; align-items: flex-start;
